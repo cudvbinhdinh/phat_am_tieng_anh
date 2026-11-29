@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Tổng Hợp Trang Sách & Hướng Dẫn Kiểm Tra Phát Âm</title>
+  <title>Tổng Hợp Trang Sách, Bảng Chữ Cái A-Z & Kiểm Tra Phát Âm</title>
   <style>
     :root {
       --primary: #1a73e8;
@@ -16,8 +16,6 @@
       --success: #0f766e;
       --danger: #b91c1c;
       --accent: #7c3aed;
-      --warn-bg: #fffbeb;
-      --warn-border: #fde68a;
       --ok-bg: #ecfdf5;
       --ok-border: #a7f3d0;
     }
@@ -37,8 +35,8 @@
     }
 
     .container {
-      max-width: 860px;
-      margin: 0 auto 56px auto;
+      max-width: 880px;
+      margin: 0 auto 60px auto;
     }
 
     .card {
@@ -56,7 +54,7 @@
     }
 
     h2 {
-      font-size: 1.05rem;
+      font-size: 1.06rem;
       margin: 0 0 8px 0;
     }
 
@@ -238,7 +236,7 @@
       border-radius: 12px;
       padding: 16px;
       background: #fff;
-      min-height: 150px;
+      min-height: 140px;
     }
 
     .book-page-section {
@@ -300,6 +298,7 @@
       font-size: 0.78rem;
       color: var(--muted);
       margin-top: 5px;
+      white-space: pre-line;
     }
 
     .tts-badge {
@@ -316,7 +315,7 @@
       display: flex;
       gap: 6px;
       flex-wrap: wrap;
-      margin-top: 10px;
+      margin-top: 8px;
     }
 
     .chip-btn {
@@ -332,6 +331,54 @@
     .chip-btn:hover:not(:disabled) {
       background: #e0e7ff;
       border-color: #93c5fd;
+    }
+
+    .alphabet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .alpha-card {
+      background: #fafafa;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .alpha-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .alpha-letter {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .alpha-ipa {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .alpha-sim {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--success);
+    }
+
+    .alpha-guide {
+      font-size: 0.78rem;
+      color: #4b5563;
     }
 
     .guide-panel {
@@ -486,11 +533,11 @@
 <body>
   <div class="container">
     <div class="card">
-      <h1>Tổng Hợp Trang Sách & Hướng Dẫn Kiểm Tra Phát Âm</h1>
-      <p class="subtitle">Trích xuất chữ + hình minh họa từ nhiều ảnh trang sách nặng, nghe phát âm 2 lớp không lỗi WebView APK, hướng dẫn đọc chi tiết và kiểm tra giọng nói người dùng bằng Audio/Video.</p>
+      <h1>Tổng Hợp Trang Sách, Bảng Chữ Cái A-Z & Kiểm Tra Phát Âm</h1>
+      <p class="subtitle">Trích xuất chữ + hình minh họa từ nhiều ảnh trang sách nặng, học phát âm bảng chữ cái A–Z kèm audio mẫu, hướng dẫn API chi tiết và kiểm tra giọng nói bằng Audio/Video.</p>
     </div>
 
-    <!-- Bước 1: Cấu hình API Key -->
+    <!-- Bước 1: Cấu hình API Key & Hướng dẫn API chi tiết -->
     <div class="card">
       <label for="apiKeyInput">1. Gemini API Key (để trống và lưu trực tiếp trên máy)</label>
       <div class="row">
@@ -508,6 +555,17 @@
           <option value="gemini-2.5-pro">gemini-2.5-pro (Chuyên sâu trang phức tạp / chữ nhỏ)</option>
         </select>
       </div>
+
+      <details class="handbook">
+        <summary>Hướng dẫn sử dụng Gemini API chi tiết (Lấy Key, Bảo mật, Model & Xử lý lỗi)</summary>
+        <ul class="handbook-list">
+          <li><strong>Cách lấy API Key miễn phí:</strong> Truy cập <strong>Google AI Studio</strong> (<code>aistudio.google.com/api-keys</code>) bằng tài khoản Google, bấm <strong>Create API key</strong>, sao chép chuỗi bắt đầu bằng <code>AIzaSy...</code> và dán vào ô phía trên rồi bấm <strong>Lưu Key</strong>.</li>
+          <li><strong>Lưu trữ & bảo mật:</strong> Key được lưu cục bộ trong <code>localStorage</code> của thiết bị/WebView, không nhúng cứng trong mã nguồn GitHub công khai. Nếu lỡ lộ key, hãy thu hồi/xóa ngay trên Google AI Studio và tạo key mới.</li>
+          <li><strong>Chọn Model phù hợp:</strong> Dùng <code>gemini-2.5-flash</code> cho tốc độ nhanh, tiết kiệm hạn mức khi quét nhiều trang sách hoặc chấm âm; dùng <code>gemini-2.5-pro</code> khi trang sách nhiều chữ nhỏ, bảng biểu hoặc công thức phức tạp.</li>
+          <li><strong>Xử lý khi gặp lỗi API (429 / 403 / 400):</strong> Lỗi <strong>429</strong> là vượt giới hạn yêu cầu/phút hoặc hạn mức miễn phí trong ngày (hãy chờ vài chục giây hoặc đổi model/key); lỗi <strong>400/403</strong> thường do API Key sai, chưa bật Generative Language API hoặc bị chặn quyền.</li>
+          <li><strong>Không có API Key vẫn dùng được phần nào?</strong> Bạn vẫn có thể chọn/sắp xếp ảnh, nghe audio mẫu phát âm 2 lớp, học bảng chữ cái A–Z, xem hướng dẫn phát âm cơ bản và ghi Audio/Quay Video để tự kiểm tra hoặc chấm độ khớp từ vựng cơ bản.</li>
+        </ul>
+      </details>
     </div>
 
     <!-- Bước 2: Chọn / Chụp ảnh trang sách -->
@@ -561,10 +619,24 @@
       </div>
     </div>
 
-    <!-- Bước 5: Hướng dẫn phát âm chi tiết, Mẫu luyện tập & Kiểm tra giọng người dùng -->
+    <!-- Bước 5: Hướng dẫn phát âm Bảng Chữ Cái A-Z kèm Audio Mẫu -->
     <div class="card">
-      <h2>5. Hướng Dẫn Phát Âm Chi Tiết & Kiểm Tra Giọng Nói (Audio / Video)</h2>
-      <p class="subtitle">Nghe mẫu 2 lớp (chống lỗi thiếu gói TTS trên WebView APK), xem hướng dẫn khẩu hình/trọng âm từng từ, chọn mẫu có sẵn và ghi Audio/Quay Video để kiểm tra.</p>
+      <div class="row" style="justify-content: space-between; align-items: flex-start;">
+        <div class="flex-1">
+          <h2>5. Hướng Dẫn Phát Âm Bảng Chữ Cái Tiếng Anh (A–Z) & Audio Mẫu</h2>
+          <p class="subtitle">Bấm <strong>Audio Mẫu</strong> để nghe từng chữ cái (tự động dùng 2 lớp phát âm không lỗi WebView APK), hoặc bấm <strong>Luyện Chữ</strong> để kiểm tra giọng đọc của bạn.</p>
+        </div>
+        <button id="playAlphabetSeqBtn" type="button" class="btn-primary btn-small">Nghe Chuỗi A–Z</button>
+        <button id="stopAlphabetSeqBtn" type="button" class="btn-secondary btn-small">Dừng Chuỗi</button>
+      </div>
+
+      <div id="alphabetGrid" class="alphabet-grid"></div>
+    </div>
+
+    <!-- Bước 6: Hướng dẫn phát âm chi tiết, Mẫu luyện tập & Kiểm tra giọng người dùng -->
+    <div class="card">
+      <h2>6. Hướng Dẫn Phát Âm Chi Tiết & Kiểm Tra Giọng Nói (Audio / Video)</h2>
+      <p class="subtitle">Nghe audio mẫu 2 lớp, xem hướng dẫn khẩu hình/trọng âm từng từ, chọn mẫu có sẵn và ghi Audio/Quay Video để kiểm tra.</p>
 
       <!-- Danh sách từ/câu mẫu luyện tập nhanh -->
       <div style="margin-top: 12px;">
@@ -581,7 +653,7 @@
             <option value="en-US" selected>Anh - Mỹ (US)</option>
             <option value="en-GB">Anh - Anh (UK)</option>
           </select>
-          <button id="pronounceBtn" type="button" class="btn-accent">Nghe Mẫu</button>
+          <button id="pronounceBtn" type="button" class="btn-accent">Nghe Audio Mẫu</button>
           <button id="guideBtn" type="button" class="btn-primary">Hướng Dẫn Đọc</button>
         </div>
         <div id="ttsStatusBadge" class="tts-badge">Đang kiểm tra bộ phát âm trên thiết bị...</div>
@@ -602,7 +674,7 @@
       <div class="media-preview-box">
         <label style="margin-bottom: 6px;">Kiểm tra giọng nói của bạn (Ghi Audio hoặc Quay Video)</label>
         <div class="hint" style="margin-bottom: 8px;">
-          Quy trình chuẩn: <strong>1. Nghe Mẫu</strong> → <strong>2. Xem Hướng Dẫn Đọc</strong> → <strong>3. Bấm Ghi Audio hoặc Quay Video</strong> → <strong>4. Bấm Dừng Ghi & Chấm Chi Tiết</strong>.
+          Quy trình chuẩn: <strong>1. Nghe Audio Mẫu</strong> → <strong>2. Xem Hướng Dẫn Đọc</strong> → <strong>3. Bấm Ghi Audio hoặc Quay Video</strong> → <strong>4. Bấm Dừng Ghi & Chấm Chi Tiết</strong>.
         </div>
 
         <div class="row">
@@ -650,6 +722,35 @@
       var MAX_DIMENSION = 1600;
       var JPEG_QUALITY = 0.82;
 
+      var ALPHABET_DATA = [
+        { letter: "A", speak: "A", ipa: "/eɪ/", sim: "ây", guide: "Mở miệng vừa, lướt nhẹ sang /ɪ/ ở cuối." },
+        { letter: "B", speak: "B", ipa: "/biː/", sim: "bi", guide: "Mím hai môi bật hơi nhẹ, kéo dài âm /iː/." },
+        { letter: "C", speak: "C", ipa: "/siː/", sim: "si", guide: "Thổi hơi mảnh qua khe răng /s/, kéo dài /iː/." },
+        { letter: "D", speak: "D", ipa: "/diː/", sim: "đi", guide: "Chạm đầu lưỡi vào nướu trên bật /d/, kéo dài /iː/." },
+        { letter: "E", speak: "E", ipa: "/iː/", sim: "i (kéo dài)", guide: "Môi hơi bè, âm /iː/ dài và rõ hơn chữ 'i' Việt." },
+        { letter: "F", speak: "F", ipa: "/ef/", sim: "ép-ph", guide: "Răng trên chạm nhẹ môi dưới thổi /f/, mở /e/." },
+        { letter: "G", speak: "G", ipa: "/dʒiː/", sim: "gi (bật nhẹ)", guide: "Âm bật /dʒ/ kết hợp nguyên âm dài /iː/." },
+        { letter: "H", speak: "H", ipa: "/eɪtʃ/", sim: "ây-ch", guide: "Bắt đầu /eɪ/, kết thúc bằng âm bật /tʃ/ rõ ràng." },
+        { letter: "I", speak: "I", ipa: "/aɪ/", sim: "ai", guide: "Mở miệng đọc /a/ rồi lướt nhanh lên /ɪ/." },
+        { letter: "J", speak: "J", ipa: "/dʒeɪ/", sim: "giây", guide: "Bắt đầu /dʒ/, lướt nguyên âm đôi /eɪ/." },
+        { letter: "K", speak: "K", ipa: "/keɪ/", sim: "khây / cây", guide: "Nâng cuống lưỡi bật /k/ dứt khoát rồi đọc /eɪ/." },
+        { letter: "L", speak: "L", ipa: "/el/", sim: "eo / ền", guide: "Đầu lưỡi chạm nướu trên, âm /l/ vang nhẹ." },
+        { letter: "M", speak: "M", ipa: "/em/", sim: "em-m", guide: "Đọc /e/ rồi khép hai môi rung mũi /m/." },
+        { letter: "N", speak: "N", ipa: "/en/", sim: "en-n", guide: "Đọc /e/ rồi đặt đầu lưỡi lên nướu rung mũi /n/." },
+        { letter: "O", speak: "O", ipa: "/oʊ/ (US) • /əʊ/ (UK)", sim: "âu / ô-u", guide: "Tròn môi dần về cuối âm." },
+        { letter: "P", speak: "P", ipa: "/piː/", sim: "pi (bật môi)", guide: "Mím môi bật luồng hơi /p/ mạnh, nối /iː/." },
+        { letter: "Q", speak: "Q", ipa: "/kjuː/", sim: "kiu", guide: "Bật /k/ rồi chu môi đọc /juː/." },
+        { letter: "R", speak: "R", ipa: "/ɑːr/ (US) • /ɑː/ (UK)", sim: "a-r (cuộn lưỡi)", guide: "Mở miệng rộng /ɑː/, giọng Mỹ cuộn nhẹ đầu lưỡi cuối." },
+        { letter: "S", speak: "S", ipa: "/es/", sim: "ét-s", guide: "Đọc /e/ rồi xì hơi /s/ mảnh qua kẽ răng." },
+        { letter: "T", speak: "T", ipa: "/tiː/", sim: "ti (bật hơi)", guide: "Đầu lưỡi chạm nướu bật /t/ rõ, kéo dài /iː/." },
+        { letter: "U", speak: "U", ipa: "/juː/", sim: "iu / diu", guide: "Lướt nhẹ /j/ vào nguyên âm dài /uː/." },
+        { letter: "V", speak: "V", ipa: "/viː/", sim: "vi (rung môi)", guide: "Răng trên chạm môi dưới rung dây thanh /v/, nối /iː/." },
+        { letter: "W", speak: "W", ipa: "/ˈdʌb.əl.juː/", sim: "đắp-bồ-iu", guide: "Trọng âm ở âm đầu /ˈdʌb/, nối /əl.juː/." },
+        { letter: "X", speak: "X", ipa: "/eks/", sim: "éc-x", guide: "Đọc /e/ rồi bật cụm phụ âm /ks/." },
+        { letter: "Y", speak: "Y", ipa: "/waɪ/", sim: "oai", guide: "Bắt đầu /w/ tròn môi rồi lướt sang /aɪ/." },
+        { letter: "Z", speak: "Z", ipa: "/ziː/ (US) • /zed/ (UK)", sim: "di (rung) / dét", guide: "Giọng Mỹ đọc /ziː/ rung dây thanh; giọng Anh đọc /zed/." }
+      ];
+
       var SAMPLE_ITEMS = [
         {
           label: "Âm /θ/ & /ð/: This is three",
@@ -669,7 +770,6 @@
         }
       ];
 
-      // Từ điển hướng dẫn nhanh phổ biến (IPA + cách đọc gợi ý + mẹo khẩu hình)
       var QUICK_WORD_GUIDES = {
         "this": { ipa: "/ðɪs/", sim: "đít-s (rung đầu lưỡi)", tip: "Đặt đầu lưỡi giữa hai răng, rung nhẹ dây thanh rồi bật /s/ cuối." },
         "that": { ipa: "/ðæt/", sim: "đét-t", tip: "Bắt đầu bằng /ð/ rung, mở miệng vừa phải với nguyên âm /æ/." },
@@ -694,6 +794,7 @@
         nativeEnglishVoice: null,
         currentAudio: null,
         isSpeakingQueue: false,
+        alphabetSequenceTimer: null,
 
         mediaRecorder: null,
         mediaStream: null,
@@ -735,6 +836,9 @@
         copyTextBtn: document.getElementById("copyTextBtn"),
         downloadHtmlBtn: document.getElementById("downloadHtmlBtn"),
         clearResultBtn: document.getElementById("clearResultBtn"),
+        playAlphabetSeqBtn: document.getElementById("playAlphabetSeqBtn"),
+        stopAlphabetSeqBtn: document.getElementById("stopAlphabetSeqBtn"),
+        alphabetGrid: document.getElementById("alphabetGrid"),
         sampleChipsContainer: document.getElementById("sampleChipsContainer"),
         pronounceInput: document.getElementById("pronounceInput"),
         accentSelect: document.getElementById("accentSelect"),
@@ -796,7 +900,15 @@
         }
       }
 
+      function stopAlphabetSequence() {
+        if (state.alphabetSequenceTimer) {
+          clearTimeout(state.alphabetSequenceTimer);
+          state.alphabetSequenceTimer = null;
+        }
+      }
+
       function stopAllSpeech() {
+        stopAlphabetSequence();
         state.isSpeakingQueue = false;
         try {
           if ("speechSynthesis" in window) {
@@ -913,7 +1025,7 @@
         });
       }
 
-      async function speakEnglishSafe(rawText, preferredLang) {
+      async function speakEnglishSafe(rawText, preferredLang, silentOnError) {
         var text = String(rawText || "").trim();
         if (!text) return;
 
@@ -941,7 +1053,9 @@
             await playOnlineAudioFallback(chunk, lang);
           } catch (audioErr) {
             state.isSpeakingQueue = false;
-            alert("Không thể phát âm thanh lúc này. Hãy kiểm tra kết nối Internet.");
+            if (!silentOnError) {
+              alert("Không thể phát âm thanh lúc này. Hãy kiểm tra kết nối Internet.");
+            }
             break;
           }
         }
@@ -950,7 +1064,83 @@
       }
 
       /* =========================================================
-       * 2. HƯỚNG DẪN PHÁT ÂM CHI TIẾT TỪNG TỪ & CÂU
+       * 2. BẢNG CHỮ CÁI TIẾNG ANH (A–Z) & AUDIO MẪU
+       * ========================================================= */
+      function renderAlphabetGrid() {
+        els.alphabetGrid.innerHTML = "";
+        ALPHABET_DATA.forEach(function (item) {
+          var card = document.createElement("div");
+          card.className = "alpha-card";
+
+          var top = document.createElement("div");
+          top.className = "alpha-top";
+
+          var letterEl = document.createElement("span");
+          letterEl.className = "alpha-letter";
+          letterEl.textContent = item.letter + " / " + item.letter.toLowerCase();
+
+          var ipaEl = document.createElement("span");
+          ipaEl.className = "alpha-ipa";
+          ipaEl.textContent = item.ipa;
+
+          top.appendChild(letterEl);
+          top.appendChild(ipaEl);
+
+          var simEl = document.createElement("div");
+          simEl.className = "alpha-sim";
+          simEl.textContent = "Đọc gợi ý: " + item.sim;
+
+          var guideEl = document.createElement("div");
+          guideEl.className = "alpha-guide";
+          guideEl.textContent = item.guide;
+
+          var actions = document.createElement("div");
+          actions.className = "row";
+          actions.style.marginTop = "4px";
+
+          var audioBtn = document.createElement("button");
+          audioBtn.type = "button";
+          audioBtn.className = "btn-accent btn-small";
+          audioBtn.textContent = "Audio Mẫu";
+          audioBtn.onclick = function () {
+            speakEnglishSafe(item.speak, els.accentSelect.value, false);
+          };
+
+          var practiceBtn = document.createElement("button");
+          practiceBtn.type = "button";
+          practiceBtn.className = "btn-secondary btn-small";
+          practiceBtn.textContent = "Luyện Chữ";
+          practiceBtn.onclick = function () {
+            els.pronounceInput.value = item.letter;
+            renderPronunciationGuide(item.letter);
+            els.pronounceInput.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          };
+
+          actions.appendChild(audioBtn);
+          actions.appendChild(practiceBtn);
+
+          card.appendChild(top);
+          card.appendChild(simEl);
+          card.appendChild(guideEl);
+          card.appendChild(actions);
+          els.alphabetGrid.appendChild(card);
+        });
+      }
+
+      function playAlphabetSequence(index) {
+        stopAlphabetSequence();
+        if (index >= ALPHABET_DATA.length) return;
+
+        var item = ALPHABET_DATA[index];
+        speakEnglishSafe(item.speak, els.accentSelect.value, true).then(function () {
+          state.alphabetSequenceTimer = setTimeout(function () {
+            playAlphabetSequence(index + 1);
+          }, 420);
+        });
+      }
+
+      /* =========================================================
+       * 3. HƯỚNG DẪN PHÁT ÂM CHI TIẾT TỪNG TỪ & CÂU
        * ========================================================= */
       function buildHeuristicWordGuide(word) {
         var lower = word.toLowerCase();
@@ -980,11 +1170,11 @@
           tips.push("Chú ý bật/khép âm cuối nhẹ nhàng, không nuốt mất âm cuối.");
         }
         if (!tips.length) {
-          tips.push("Bấm 'Nghe Mẫu' để nghe nhịp điệu và nhấn trọng âm tự nhiên của từ.");
+          tips.push("Bấm 'Nghe Audio Mẫu' để nghe nhịp điệu và nhấn trọng âm tự nhiên của từ.");
         }
 
         return {
-          ipa: "Bấm 'Nghe Mẫu' hoặc 'Phân Tích Sâu Bằng Gemini'",
+          ipa: "Bấm 'Nghe Audio Mẫu' hoặc 'Phân Tích Sâu Bằng Gemini'",
           sim: sim,
           tip: tips.join(" ")
         };
@@ -1007,7 +1197,7 @@
           notes.push("• Nhịp câu: Nhấn rõ hơn ở các từ mang nghĩa chính (danh từ, động từ chính, tính từ, trạng từ) và đọc lướt nhẹ hơn ở các từ nối/giới từ/mạo từ.");
           notes.push("• Nối âm: Khi từ trước kết thúc bằng phụ âm và từ sau bắt đầu bằng nguyên âm, đọc nối liền mạch để câu tự nhiên.");
         } else {
-          notes.push("• Luyện 1 từ: Nghe mẫu 2–3 lần, chú ý âm đầu, nguyên âm chính và âm cuối trước khi bấm Ghi Audio/Quay Video.");
+          notes.push("• Luyện 1 từ/chữ: Nghe audio mẫu 2–3 lần, chú ý âm đầu, nguyên âm chính và âm cuối trước khi bấm Ghi Audio/Quay Video.");
         }
         els.guideSentenceNote.textContent = notes.join("\n");
 
@@ -1044,9 +1234,9 @@
           var listenWordBtn = document.createElement("button");
           listenWordBtn.type = "button";
           listenWordBtn.className = "btn-secondary btn-small";
-          listenWordBtn.textContent = "Nghe Từ Này";
+          listenWordBtn.textContent = "Audio Mẫu Từ Này";
           listenWordBtn.onclick = function () {
-            speakEnglishSafe(w, els.accentSelect.value);
+            speakEnglishSafe(w, els.accentSelect.value, false);
           };
 
           btnRow.appendChild(listenWordBtn);
@@ -1122,7 +1312,7 @@
       }
 
       /* =========================================================
-       * 3. KIỂM TRA GIỌNG NÓI NGƯỜI DÙNG BẰNG AUDIO HOẶC VIDEO
+       * 4. KIỂM TRA GIỌNG NÓI NGƯỜI DÙNG BẰNG AUDIO HOẶC VIDEO
        * ========================================================= */
       function cleanupRecordingResources() {
         if (state.meterTimer) {
@@ -1463,7 +1653,6 @@
         try {
           var base64 = await blobToBase64(state.recordedBlob);
           var mimeType = state.recordedBlob.type || "audio/webm";
-          // Gemini inlineData hỗ trợ chuẩn audio/*; nếu là video/webm thì đổi sang audio/webm cho phần âm thanh
           if (mimeType.indexOf("video/") === 0) {
             mimeType = "audio/webm";
           }
@@ -1518,7 +1707,7 @@
       }
 
       /* =========================================================
-       * 4. LƯU TRỮ AN TOÀN & XỬ LÝ ẢNH NẶNG + GEMINI OCR
+       * 5. LƯU TRỮ AN TOÀN & XỬ LÝ ẢNH NẶNG + GEMINI OCR
        * ========================================================= */
       function safeGetStorage(key) {
         try {
@@ -1596,6 +1785,7 @@
           els.modelSelect.value = savedModel;
         }
 
+        renderAlphabetGrid();
         renderSampleChips();
         refreshTtsCapability();
         if ("speechSynthesis" in window && "onvoiceschanged" in window.speechSynthesis) {
@@ -1964,7 +2154,7 @@
             readBtn.className = "btn-accent btn-small";
             readBtn.textContent = "Nghe Trang Này";
             readBtn.onclick = function () {
-              speakEnglishSafe(page.plainText, els.accentSelect.value);
+              speakEnglishSafe(page.plainText, els.accentSelect.value, false);
             };
 
             var guidePageBtn = document.createElement("button");
@@ -2075,7 +2265,7 @@
       }
 
       /* =========================================================
-       * 5. GẮN SỰ KIỆN GIAO DIỆN
+       * 6. GẮN SỰ KIỆN GIAO DIỆN
        * ========================================================= */
       els.toggleKeyBtn.addEventListener("click", function () {
         var isPass = els.apiKeyInput.type === "password";
@@ -2140,19 +2330,25 @@
           alert("Chưa có nội dung văn bản tổng hợp để đọc.");
           return;
         }
-        speakEnglishSafe(combinedText, els.accentSelect.value);
+        speakEnglishSafe(combinedText, els.accentSelect.value, false);
       });
 
       els.stopSpeakBtn.addEventListener("click", stopAllSpeech);
 
+      els.playAlphabetSeqBtn.addEventListener("click", function () {
+        playAlphabetSequence(0);
+      });
+
+      els.stopAlphabetSeqBtn.addEventListener("click", stopAllSpeech);
+
       els.pronounceBtn.addEventListener("click", function () {
         var sample = els.pronounceInput.value.trim();
         if (!sample) {
-          alert("Hãy nhập từ hoặc câu tiếng Anh cần nghe phát âm.");
+          alert("Hãy nhập từ hoặc câu tiếng Anh cần nghe audio mẫu.");
           els.pronounceInput.focus();
           return;
         }
-        speakEnglishSafe(sample, els.accentSelect.value);
+        speakEnglishSafe(sample, els.accentSelect.value, false);
       });
 
       els.guideBtn.addEventListener("click", function () {
