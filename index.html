@@ -336,7 +336,6 @@
       font-weight: 600;
     }
 
-    /* Bảng IPA 44 âm & Bảng A-Z có hình minh họa */
     .phonetic-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
@@ -578,12 +577,12 @@
   <div class="container">
     <div class="card">
       <h1>Tổng Hợp Trang Sách, Bảng 44 Âm IPA, Chữ Cái A-Z & Kiểm Tra Phát Âm</h1>
-      <p class="subtitle">Trích xuất chữ + hình minh họa từ nhiều ảnh trang sách nặng, bảng đầy đủ 44 âm IPA có hình & âm thanh mẫu, bảng A–Z hướng dẫn bằng tiếng Anh có hình + âm thanh mẫu + ghi/chấm từng chữ cái, và kiểm tra/tải bản ghi Audio/Video.</p>
+      <p class="subtitle">Trích xuất chữ + hình minh họa từ nhiều ảnh trang sách nặng, bảng 44 âm IPA phát âm thẳng ký hiệu + nghe chuỗi + ghi/chấm từng âm, bảng A–Z có hình + âm thanh mẫu + tự động ghi/chấm từng chữ, và kiểm tra/tải bản ghi Audio/Video.</p>
     </div>
 
     <!-- Bước 1: Cấu hình API Key & Hướng dẫn API chi tiết -->
     <div class="card">
-      <label for="apiKeyInput">1. Gemini API Key (để trống và lưu trực tiếp trên máy)</label>
+      <label for="apiKeyInput">1. Gemini API Key (lưu trực tiếp trên máy)</label>
       <div class="row">
         <input id="apiKeyInput" type="password" class="flex-1" placeholder="Dán Gemini API Key của bạn vào đây..." autocomplete="off" />
         <button id="toggleKeyBtn" type="button" class="btn-secondary">Hiện</button>
@@ -607,7 +606,7 @@
           <li><strong>Lưu trữ & bảo mật:</strong> Key được lưu cục bộ trong <code>localStorage</code> của thiết bị/WebView, không nhúng cứng trong mã nguồn GitHub công khai. Nếu lỡ lộ key, hãy thu hồi/xóa ngay trên Google AI Studio và tạo key mới.</li>
           <li><strong>Chọn Model phù hợp:</strong> Dùng <code>gemini-2.5-flash</code> cho tốc độ nhanh, tiết kiệm hạn mức khi quét nhiều trang sách hoặc chấm âm; dùng <code>gemini-2.5-pro</code> khi trang sách nhiều chữ nhỏ, bảng biểu hoặc công thức phức tạp.</li>
           <li><strong>Xử lý khi gặp lỗi API (429 / 403 / 400):</strong> Lỗi <strong>429</strong> là vượt giới hạn yêu cầu/phút hoặc hạn mức miễn phí trong ngày (hãy chờ vài chục giây hoặc đổi model/key); lỗi <strong>400/403</strong> thường do API Key sai, chưa bật Generative Language API hoặc bị chặn quyền.</li>
-          <li><strong>Không có API Key vẫn dùng được phần nào?</strong> Bạn vẫn có thể chọn/sắp xếp ảnh, nghe audio mẫu phát âm 2 lớp, xem đủ 44 âm IPA & bảng A–Z có hình minh họa, tự động ghi/chấm từng chữ cái A–Z, và ghi/tải Audio/Video giọng đọc.</li>
+          <li><strong>Không có API Key vẫn dùng được phần nào?</strong> Bạn vẫn có thể chọn/sắp xếp ảnh, nghe audio mẫu phát âm 3 lớp, xem đủ 44 âm IPA & bảng A–Z có hình minh họa, tự động ghi/chấm từng âm IPA & chữ cái A–Z, và ghi/tải Audio/Video giọng đọc.</li>
         </ul>
       </details>
     </div>
@@ -663,12 +662,12 @@
       </div>
     </div>
 
-    <!-- Bước 5: Bảng Phiên Âm Quốc Tế IPA Đủ 44 Âm (Có hình minh họa & Âm thanh mẫu) -->
+    <!-- Bước 5: Bảng Phiên Âm Quốc Tế IPA Đủ 44 Âm -->
     <div class="card">
       <div class="row" style="justify-content: space-between; align-items: flex-start;">
         <div class="flex-1">
-          <h2>5. Bảng Phiên Âm Quốc Tế IPA Đủ 44 Âm (Kèm Hình Khẩu Hình & Âm Thanh Mẫu)</h2>
-          <p class="subtitle">Đầy đủ <strong>44 âm tiếng Anh</strong> (20 nguyên âm + 24 phụ âm) kèm sơ đồ khẩu hình trực quan, nút <strong>Âm Thanh Mẫu</strong> 2 lớp và nút <strong>Luyện Âm</strong>.</p>
+          <h2>5. Bảng Phiên Âm Quốc Tế IPA Đủ 44 Âm</h2>
+          <p class="subtitle">Đầy đủ <strong>44 âm IPA tiếng Anh</strong> (20 nguyên âm + 24 phụ âm): phát âm thẳng ký hiệu IPA, nghe chuỗi toàn bộ bảng, tự động ghi & chấm điểm từng âm, kèm sơ đồ khẩu hình.</p>
         </div>
         <div class="row" id="ipaFilterBar">
           <button type="button" class="chip-btn active" data-ipa-filter="all">Tất cả (44)</button>
@@ -676,10 +675,14 @@
           <button type="button" class="chip-btn" data-ipa-filter="consonant">Phụ âm (24)</button>
         </div>
       </div>
+      <div class="row" style="margin-top: 10px;">
+        <button id="playIpaSeqBtn" type="button" class="btn-primary btn-small">Play IPA A–Z</button>
+        <button id="stopIpaSeqBtn" type="button" class="btn-secondary btn-small">Stop Audio</button>
+      </div>
       <div id="ipaGrid" class="phonetic-grid"></div>
     </div>
 
-    <!-- Bước 6: Bảng Hướng Dẫn Phát Âm Từ A -> Z Bằng Tiếng Anh (Có hình, Âm thanh mẫu & Tự động ghi/chấm từng chữ) -->
+    <!-- Bước 6: Bảng Hướng Dẫn Phát Âm Từ A -> Z Bằng Tiếng Anh -->
     <div class="card">
       <div class="row" style="justify-content: space-between; align-items: flex-start;">
         <div class="flex-1">
@@ -695,15 +698,13 @@
     <!-- Bước 7: Hướng dẫn phát âm chi tiết, Mẫu luyện tập & Kiểm tra/Tải giọng người dùng -->
     <div class="card">
       <h2>7. Hướng Dẫn Phát Âm Chi Tiết & Kiểm Tra / Tải Giọng Nói (Audio / Video)</h2>
-      <p class="subtitle">Nghe audio mẫu 2 lớp, xem hướng dẫn khẩu hình/trọng âm từng từ, chọn mẫu có sẵn, ghi Audio/Quay Video, chấm điểm và tải file bản ghi về máy.</p>
+      <p class="subtitle">Nghe audio mẫu 3 lớp, xem hướng dẫn khẩu hình/trọng âm từng từ, chọn mẫu có sẵn, ghi Audio/Quay Video, chấm điểm và tải file bản ghi về máy.</p>
 
-      <!-- Danh sách từ/câu mẫu luyện tập nhanh -->
       <div style="margin-top: 12px;">
         <label>Mẫu luyện tập nhanh (bấm chọn để điền & xem hướng dẫn ngay):</label>
         <div class="sample-bar" id="sampleChipsContainer"></div>
       </div>
 
-      <!-- Ô nhập từ/câu mẫu & phát âm -->
       <div style="margin-top: 12px;">
         <label for="pronounceInput">Từ hoặc câu tiếng Anh cần luyện</label>
         <div class="row">
@@ -718,7 +719,6 @@
         <div id="ttsStatusBadge" class="tts-badge">Đang kiểm tra bộ phát âm trên thiết bị...</div>
       </div>
 
-      <!-- Khung hiển thị hướng dẫn đọc chi tiết từng từ -->
       <div id="pronounceGuideBox" class="guide-panel" style="display: none;">
         <div class="row" style="justify-content: space-between;">
           <strong id="guideSummaryTitle">Hướng dẫn phát âm chi tiết</strong>
@@ -729,7 +729,6 @@
         <div id="aiDeepGuideResult" class="check-result-box" style="display: none;"></div>
       </div>
 
-      <!-- Khung ghi Audio / Quay Video, chấm độ khớp giọng đọc & tải bản ghi -->
       <div class="media-preview-box">
         <label style="margin-bottom: 6px;">Kiểm tra & tải bản ghi giọng nói của bạn (Ghi Audio hoặc Quay Video)</label>
         <div class="hint" style="margin-bottom: 8px;">
@@ -759,7 +758,6 @@
         <div id="tokenBreakdownWrap" class="token-pill-wrap"></div>
       </div>
 
-      <!-- Sổ tay hướng dẫn phát âm tiếng Anh cơ bản -->
       <details class="handbook">
         <summary>Sổ tay hướng dẫn phát âm tiếng Anh cơ bản (dành cho người Việt)</summary>
         <ul class="handbook-list">
@@ -782,60 +780,55 @@
       var MAX_DIMENSION = 1600;
       var JPEG_QUALITY = 0.82;
 
-      // Đủ 44 âm IPA tiếng Anh: 20 nguyên âm + 24 phụ âm
       var IPA_44_DATA = [
-        // 12 Nguyên âm đơn (Monophthongs)
-        { symbol: "/iː/", group: "vowel", tag: "Long Vowel", mouthType: "spread", sample: "see", viGuide: "Môi hơi bè sang hai bên, nâng thân lưỡi cao, kéo dài âm /iː/.", enExample: "Example: see /siː/, green /ɡriːn/" },
-        { symbol: "/ɪ/", group: "vowel", tag: "Short Vowel", mouthType: "relax", sample: "sit", viGuide: "Thả lỏng môi và lưỡi, đọc ngắn gọn, dứt khoát hơn /iː/.", enExample: "Example: sit /sɪt/, city /ˈsɪt.i/" },
-        { symbol: "/ʊ/", group: "vowel", tag: "Short Rounded", mouthType: "round", sample: "book", viGuide: "Tròn môi nhẹ, nâng phần sau lưỡi vừa phải, phát âm ngắn.", enExample: "Example: book /bʊk/, good /ɡʊd/" },
-        { symbol: "/uː/", group: "vowel", tag: "Long Rounded", mouthType: "round", sample: "blue", viGuide: "Chu tròn môi ra trước, nâng phần sau lưỡi cao, kéo dài âm.", enExample: "Example: blue /bluː/, moon /muːn/" },
-        { symbol: "/e/", group: "vowel", tag: "Short Vowel", mouthType: "spread", sample: "bed", viGuide: "Mở miệng vừa, lưỡi ở vị trí giữa-trước, phát âm ngắn rõ.", enExample: "Example: bed /bed/, ten /ten/" },
-        { symbol: "/ə/", group: "vowel", tag: "Schwa", mouthType: "relax", sample: "about", viGuide: "Âm schwa nhẹ, thả lỏng hoàn toàn môi/lưỡi, đọc lướt không nhấn.", enExample: "Example: about /əˈbaʊt/, banana /bəˈnæn.ə/" },
-        { symbol: "/ɜːr/", group: "vowel", tag: "Long Central", mouthType: "round", sample: "bird", viGuide: "Giữ thân lưỡi ở giữa, hơi cuộn nhẹ đầu lưỡi (US) và kéo dài.", enExample: "Example: bird /bɜːrd/, work /wɜːrk/" },
-        { symbol: "/ɔːr/", group: "vowel", tag: "Long Rounded", mouthType: "round", sample: "door", viGuide: "Tròn môi rõ, kéo dài âm trầm tròn (US /ɔːr/, UK /ɔː/).", enExample: "Example: door /dɔːr/, more /mɔːr/" },
-        { symbol: "/æ/", group: "vowel", tag: "Open Vowel", mouthType: "open", sample: "cat", viGuide: "Mở miệng rộng theo chiều dọc, hạ thấp lưỡi, hơi lai 'a' và 'e'.", enExample: "Example: cat /kæt/, map /mæp/" },
-        { symbol: "/ʌ/", group: "vowel", tag: "Short Central", mouthType: "open", sample: "cup", viGuide: "Thả lỏng hàm, đọc 'ă' ngắn và dứt khoát ở giữa miệng.", enExample: "Example: cup /kʌp/, sun /sʌn/" },
-        { symbol: "/ɑːr/", group: "vowel", tag: "Open Back", mouthType: "open", sample: "car", viGuide: "Mở miệng rộng tự nhiên, hạ lưỡi thấp; giọng Mỹ hơi cuộn lưỡi cuối.", enExample: "Example: car /kɑːr/, park /pɑːrk/" },
-        { symbol: "/ɒ/", group: "vowel", tag: "Open Rounded", mouthType: "open", sample: "hot", viGuide: "Mở miệng rộng và tròn môi nhẹ (đặc trưng Anh-Anh /ɒ/).", enExample: "Example: hot /hɒt/, dog /dɒɡ/" },
+        { id: "ipa_01", symbol: "/iː/", ipaSpeak: "ee", variants: ["ee", "e", "i", "key", "see"], group: "vowel", tag: "Long Vowel", mouthType: "spread", sample: "see", viGuide: "Môi hơi bè sang hai bên, nâng thân lưỡi cao, kéo dài âm /iː/.", enExample: "Example: see /siː/, green /ɡriːn/" },
+        { id: "ipa_02", symbol: "/ɪ/", ipaSpeak: "ih", variants: ["ih", "i", "in", "it", "sit"], group: "vowel", tag: "Short Vowel", mouthType: "relax", sample: "sit", viGuide: "Thả lỏng môi và lưỡi, đọc ngắn gọn, dứt khoát hơn /iː/.", enExample: "Example: sit /sɪt/, city /ˈsɪt.i/" },
+        { id: "ipa_03", symbol: "/ʊ/", ipaSpeak: "uh", variants: ["uh", "u", "oo", "book", "put"], group: "vowel", tag: "Short Rounded", mouthType: "round", sample: "book", viGuide: "Tròn môi nhẹ, nâng phần sau lưỡi vừa phải, phát âm ngắn.", enExample: "Example: book /bʊk/, good /ɡʊd/" },
+        { id: "ipa_04", symbol: "/uː/", ipaSpeak: "oo", variants: ["oo", "u", "o", "you", "blue"], group: "vowel", tag: "Long Rounded", mouthType: "round", sample: "blue", viGuide: "Chu tròn môi ra trước, nâng phần sau lưỡi cao, kéo dài âm.", enExample: "Example: blue /bluː/, moon /muːn/" },
+        { id: "ipa_05", symbol: "/e/", ipaSpeak: "eh", variants: ["eh", "e", "a", "bed", "ten"], group: "vowel", tag: "Short Vowel", mouthType: "spread", sample: "bed", viGuide: "Mở miệng vừa, lưỡi ở vị trí giữa-trước, phát âm ngắn rõ.", enExample: "Example: bed /bed/, ten /ten/" },
+        { id: "ipa_06", symbol: "/ə/", ipaSpeak: "uh", variants: ["uh", "a", "u", "about", "the"], group: "vowel", tag: "Schwa", mouthType: "relax", sample: "about", viGuide: "Âm schwa nhẹ, thả lỏng hoàn toàn môi/lưỡi, đọc lướt không nhấn.", enExample: "Example: about /əˈbaʊt/, banana /bəˈnæn.ə/" },
+        { id: "ipa_07", symbol: "/ɜːr/", ipaSpeak: "er", variants: ["er", "ur", "ir", "bird", "her"], group: "vowel", tag: "Long Central", mouthType: "round", sample: "bird", viGuide: "Giữ thân lưỡi ở giữa, hơi cuộn nhẹ đầu lưỡi (US) và kéo dài.", enExample: "Example: bird /bɜːrd/, work /wɜːrk/" },
+        { id: "ipa_08", symbol: "/ɔːr/", ipaSpeak: "or", variants: ["or", "aw", "au", "door", "more"], group: "vowel", tag: "Long Rounded", mouthType: "round", sample: "door", viGuide: "Tròn môi rõ, kéo dài âm trầm tròn (US /ɔːr/, UK /ɔː/).", enExample: "Example: door /dɔːr/, more /mɔːr/" },
+        { id: "ipa_09", symbol: "/æ/", ipaSpeak: "a", variants: ["a", "ae", "at", "cat", "man"], group: "vowel", tag: "Open Vowel", mouthType: "open", sample: "cat", viGuide: "Mở miệng rộng theo chiều dọc, hạ thấp lưỡi, hơi lai 'a' và 'e'.", enExample: "Example: cat /kæt/, map /mæp/" },
+        { id: "ipa_10", symbol: "/ʌ/", ipaSpeak: "uh", variants: ["uh", "u", "a", "cup", "sun"], group: "vowel", tag: "Short Central", mouthType: "open", sample: "cup", viGuide: "Thả lỏng hàm, đọc 'ă' ngắn và dứt khoát ở giữa miệng.", enExample: "Example: cup /kʌp/, sun /sʌn/" },
+        { id: "ipa_11", symbol: "/ɑːr/", ipaSpeak: "ar", variants: ["ar", "a", "ah", "car", "are"], group: "vowel", tag: "Open Back", mouthType: "open", sample: "car", viGuide: "Mở miệng rộng tự nhiên, hạ lưỡi thấp; giọng Mỹ hơi cuộn lưỡi cuối.", enExample: "Example: car /kɑːr/, park /pɑːrk/" },
+        { id: "ipa_12", symbol: "/ɒ/", ipaSpeak: "o", variants: ["o", "ah", "a", "hot", "on"], group: "vowel", tag: "Open Rounded", mouthType: "open", sample: "hot", viGuide: "Mở miệng rộng và tròn môi nhẹ (đặc trưng Anh-Anh /ɒ/).", enExample: "Example: hot /hɒt/, dog /dɒɡ/" },
 
-        // 8 Nguyên âm đôi (Diphthongs)
-        { symbol: "/eɪ/", group: "vowel", tag: "Diphthong", mouthType: "spread", sample: "day", viGuide: "Bắt đầu từ /e/ và lướt nhẹ lên /ɪ/.", enExample: "Example: day /deɪ/, rain /reɪn/" },
-        { symbol: "/aɪ/", group: "vowel", tag: "Diphthong", mouthType: "open", sample: "time", viGuide: "Mở miệng đọc /a/ rồi lướt nhanh lên /ɪ/.", enExample: "Example: time /taɪm/, fly /flaɪ/" },
-        { symbol: "/ɔɪ/", group: "vowel", tag: "Diphthong", mouthType: "round", sample: "boy", viGuide: "Bắt đầu với /ɔː/ tròn môi rồi lướt sang /ɪ/.", enExample: "Example: boy /bɔɪ/, coin /kɔɪn/" },
-        { symbol: "/aʊ/", group: "vowel", tag: "Diphthong", mouthType: "round", sample: "house", viGuide: "Mở miệng /a/ rồi chu tròn môi dần sang /ʊ/.", enExample: "Example: house /haʊs/, out /aʊt/" },
-        { symbol: "/oʊ/", group: "vowel", tag: "Diphthong", mouthType: "round", sample: "go", viGuide: "Tròn môi /o/ và khép nhẹ thành /ʊ/ (UK /əʊ/).", enExample: "Example: go /ɡoʊ/, boat /boʊt/" },
-        { symbol: "/ɪr/", group: "vowel", tag: "Centring Diphthong", mouthType: "relax", sample: "ear", viGuide: "Bắt đầu từ /ɪ/ rồi lướt nhẹ về âm giữa /ə/ hoặc /r/.", enExample: "Example: ear /ɪr/, near /nɪr/" },
-        { symbol: "/er/", group: "vowel", tag: "Centring Diphthong", mouthType: "spread", sample: "hair", viGuide: "Bắt đầu từ /e/ rồi lướt mượt sang /ə/ hoặc /r/.", enExample: "Example: hair /her/, care /ker/" },
-        { symbol: "/ʊr/", group: "vowel", tag: "Centring Diphthong", mouthType: "round", sample: "tour", viGuide: "Bắt đầu từ /ʊ/ tròn môi rồi lướt về /ə/ hoặc /r/.", enExample: "Example: tour /tʊr/, pure /pjʊr/" },
+        { id: "ipa_13", symbol: "/eɪ/", ipaSpeak: "ay", variants: ["ay", "a", "ei", "day", "say"], group: "vowel", tag: "Diphthong", mouthType: "spread", sample: "day", viGuide: "Bắt đầu từ /e/ và lướt nhẹ lên /ɪ/.", enExample: "Example: day /deɪ/, rain /reɪn/" },
+        { id: "ipa_14", symbol: "/aɪ/", ipaSpeak: "eye", variants: ["eye", "ai", "i", "hi", "my"], group: "vowel", tag: "Diphthong", mouthType: "open", sample: "time", viGuide: "Mở miệng đọc /a/ rồi lướt nhanh lên /ɪ/.", enExample: "Example: time /taɪm/, fly /flaɪ/" },
+        { id: "ipa_15", symbol: "/ɔɪ/", ipaSpeak: "oy", variants: ["oy", "oi", "boy", "joy"], group: "vowel", tag: "Diphthong", mouthType: "round", sample: "boy", viGuide: "Bắt đầu với /ɔː/ tròn môi rồi lướt sang /ɪ/.", enExample: "Example: boy /bɔɪ/, coin /kɔɪn/" },
+        { id: "ipa_16", symbol: "/aʊ/", ipaSpeak: "ow", variants: ["ow", "ou", "au", "how", "now"], group: "vowel", tag: "Diphthong", mouthType: "round", sample: "house", viGuide: "Mở miệng /a/ rồi chu tròn môi dần sang /ʊ/.", enExample: "Example: house /haʊs/, out /aʊt/" },
+        { id: "ipa_17", symbol: "/oʊ/", ipaSpeak: "oh", variants: ["oh", "o", "oe", "go", "no"], group: "vowel", tag: "Diphthong", mouthType: "round", sample: "go", viGuide: "Tròn môi /o/ và khép nhẹ thành /ʊ/ (UK /əʊ/).", enExample: "Example: go /ɡoʊ/, boat /boʊt/" },
+        { id: "ipa_18", symbol: "/ɪr/", ipaSpeak: "ear", variants: ["ear", "eer", "ir", "here", "near"], group: "vowel", tag: "Centring Diphthong", mouthType: "relax", sample: "ear", viGuide: "Bắt đầu từ /ɪ/ rồi lướt nhẹ về âm giữa /ə/ hoặc /r/.", enExample: "Example: ear /ɪr/, near /nɪr/" },
+        { id: "ipa_19", symbol: "/er/", ipaSpeak: "air", variants: ["air", "are", "er", "hair", "care"], group: "vowel", tag: "Centring Diphthong", mouthType: "spread", sample: "hair", viGuide: "Bắt đầu từ /e/ rồi lướt mượt sang /ə/ hoặc /r/.", enExample: "Example: hair /her/, care /ker/" },
+        { id: "ipa_20", symbol: "/ʊr/", ipaSpeak: "oor", variants: ["oor", "our", "ure", "tour", "pure"], group: "vowel", tag: "Centring Diphthong", mouthType: "round", sample: "tour", viGuide: "Bắt đầu từ /ʊ/ tròn môi rồi lướt về /ə/ hoặc /r/.", enExample: "Example: tour /tʊr/, pure /pjʊr/" },
 
-        // 24 Phụ âm (Consonants)
-        { symbol: "/p/", group: "consonant", tag: "Voiceless Stop", mouthType: "relax", sample: "pen", viGuide: "Mím hai môi chặn hơi, bật luồng hơi /p/ mạnh, không rung cổ.", enExample: "Example: pen /pen/, map /mæp/" },
-        { symbol: "/b/", group: "consonant", tag: "Voiced Stop", mouthType: "relax", sample: "bat", viGuide: "Mím hai môi bật /b/ có rung dây thanh ở cổ họng.", enExample: "Example: bat /bæt/, job /dʒɒb/" },
-        { symbol: "/t/", group: "consonant", tag: "Voiceless Stop", mouthType: "spread", sample: "top", viGuide: "Đầu lưỡi chạm nướu trên bật hơi /t/ dứt khoát, không rung cổ.", enExample: "Example: top /tɒp/, cat /kæt/" },
-        { symbol: "/d/", group: "consonant", tag: "Voiced Stop", mouthType: "spread", sample: "day", viGuide: "Đầu lưỡi chạm nướu trên bật /d/ có rung dây thanh.", enExample: "Example: day /deɪ/, red /red/" },
-        { symbol: "/k/", group: "consonant", tag: "Voiceless Stop", mouthType: "open", sample: "key", viGuide: "Nâng cuống lưỡi chạm ngạc mềm bật hơi /k/ mạnh, không rung cổ.", enExample: "Example: key /kiː/, book /bʊk/" },
-        { symbol: "/ɡ/", group: "consonant", tag: "Voiced Stop", mouthType: "open", sample: "go", viGuide: "Nâng cuống lưỡi bật /ɡ/ có rung dây thanh rõ rệt.", enExample: "Example: go /ɡoʊ/, bag /bæɡ/" },
-        { symbol: "/tʃ/", group: "consonant", tag: "Voiceless Affricate", mouthType: "round", sample: "check", viGuide: "Chặn hơi đầu lưỡi rồi bật nhanh thành âm gió /ʃ/.", enExample: "Example: check /tʃek/, watch /wɒtʃ/" },
-        { symbol: "/dʒ/", group: "consonant", tag: "Voiced Affricate", mouthType: "round", sample: "jump", viGuide: "Tương tự /tʃ/ nhưng có rung dây thanh ở cổ họng.", enExample: "Example: jump /dʒʌmp/, age /eɪdʒ/" },
-        { symbol: "/f/", group: "consonant", tag: "Voiceless Fricative", mouthType: "relax", sample: "fish", viGuide: "Răng cửa trên chạm nhẹ môi dưới thổi luồng hơi /f/, không rung cổ.", enExample: "Example: fish /fɪʃ/, leaf /liːf/" },
-        { symbol: "/v/", group: "consonant", tag: "Voiced Fricative", mouthType: "relax", sample: "van", viGuide: "Răng trên chạm môi dưới, thổi hơi kèm rung dây thanh /v/.", enExample: "Example: van /væn/, love /lʌv/" },
-        { symbol: "/θ/", group: "consonant", tag: "Voiceless TH", mouthType: "interdental", sample: "think", viGuide: "Đặt nhẹ đầu lưỡi giữa hai răng, thổi hơi đều không rung cổ.", enExample: "Example: think /θɪŋk/, bath /bæθ/" },
-        { symbol: "/ð/", group: "consonant", tag: "Voiced TH", mouthType: "interdental", sample: "this", viGuide: "Đặt đầu lưỡi giữa hai răng như /θ/, nhưng bật rung dây thanh.", enExample: "Example: this /ðɪs/, they /ðeɪ/" },
-        { symbol: "/s/", group: "consonant", tag: "Voiceless Fricative", mouthType: "spread", sample: "sun", viGuide: "Môi hơi bè, thổi luồng hơi mảnh qua khe răng tạo âm /s/.", enExample: "Example: sun /sʌn/, bus /bʌs/" },
-        { symbol: "/z/", group: "consonant", tag: "Voiced Fricative", mouthType: "spread", sample: "zoo", viGuide: "Khẩu hình như /s/ nhưng bật rung dây thanh tạo tiếng vo ve /z/.", enExample: "Example: zoo /zuː/, buzz /bʌz/" },
-        { symbol: "/ʃ/", group: "consonant", tag: "Voiceless Fricative", mouthType: "round", sample: "she", viGuide: "Chu nhẹ môi về trước, cong lưỡi và thổi hơi xì đều /ʃ/.", enExample: "Example: she /ʃiː/, wash /wɒʃ/" },
-        { symbol: "/ʒ/", group: "consonant", tag: "Voiced Fricative", mouthType: "round", sample: "measure", viGuide: "Chu nhẹ môi như /ʃ/ nhưng bật rung dây thanh ở cổ họng.", enExample: "Example: measure /ˈmeʒ.ər/, vision /ˈvɪʒ.ən/" },
-        { symbol: "/h/", group: "consonant", tag: "Glottal Fricative", mouthType: "open", sample: "hat", viGuide: "Thở hắt hơi nhẹ nhàng từ thanh quản trước nguyên âm.", enExample: "Example: hat /hæt/, home /hoʊm/" },
-        { symbol: "/m/", group: "consonant", tag: "Bilabial Nasal", mouthType: "relax", sample: "man", viGuide: "Khép kín hai môi, luồng hơi thoát qua mũi có rung dây thanh.", enExample: "Example: man /mæn/, name /neɪm/" },
-        { symbol: "/n/", group: "consonant", tag: "Alveolar Nasal", mouthType: "spread", sample: "no", viGuide: "Đầu lưỡi chạm nướu trên, luồng hơi thoát qua mũi có rung cổ.", enExample: "Example: no /noʊ/, sun /sʌn/" },
-        { symbol: "/ŋ/", group: "consonant", tag: "Velar Nasal", mouthType: "open", sample: "sing", viGuide: "Nâng cuống lưỡi chạm ngạc mềm, luồng hơi thoát qua mũi /ŋ/.", enExample: "Example: sing /sɪŋ/, long /lɒŋ/" },
-        { symbol: "/l/", group: "consonant", tag: "Lateral Approximant", mouthType: "spread", sample: "light", viGuide: "Đầu lưỡi chạm nướu trên, hơi đi hai bên rìa lưỡi có rung cổ.", enExample: "Example: light /laɪt/, bell /bel/" },
-        { symbol: "/r/", group: "consonant", tag: "Approximant", mouthType: "round", sample: "red", viGuide: "Cong nhẹ đầu lưỡi về phía sau (không chạm nướu), môi hơi tròn.", enExample: "Example: red /red/, tree /triː/" },
-        { symbol: "/j/", group: "consonant", tag: "Palatal Approximant", mouthType: "spread", sample: "yes", viGuide: "Nâng giữa lưỡi lên gần vòm miệng như /iː/ rồi lướt nhanh sang nguyên âm.", enExample: "Example: yes /jes/, yellow /ˈjel.oʊ/" },
-        { symbol: "/w/", group: "consonant", tag: "Labio-velar Glide", mouthType: "round", sample: "water", viGuide: "Chu tròn môi chặt như /uː/ rồi lướt nhanh sang nguyên âm sau.", enExample: "Example: water /ˈwɔː.tər/, win /wɪn/" }
+        { id: "ipa_21", symbol: "/p/", ipaSpeak: "puh", variants: ["puh", "p", "pee", "pea"], group: "consonant", tag: "Voiceless Stop", mouthType: "relax", sample: "pen", viGuide: "Mím hai môi chặn hơi, bật luồng hơi /p/ mạnh, không rung cổ.", enExample: "Example: pen /pen/, map /mæp/" },
+        { id: "ipa_22", symbol: "/b/", ipaSpeak: "buh", variants: ["buh", "b", "bee", "be"], group: "consonant", tag: "Voiced Stop", mouthType: "relax", sample: "bat", viGuide: "Mím hai môi bật /b/ có rung dây thanh ở cổ họng.", enExample: "Example: bat /bæt/, job /dʒɒb/" },
+        { id: "ipa_23", symbol: "/t/", ipaSpeak: "tuh", variants: ["tuh", "t", "tee", "tea"], group: "consonant", tag: "Voiceless Stop", mouthType: "spread", sample: "top", viGuide: "Đầu lưỡi chạm nướu trên bật hơi /t/ dứt khoát, không rung cổ.", enExample: "Example: top /tɒp/, cat /kæt/" },
+        { id: "ipa_24", symbol: "/d/", ipaSpeak: "duh", variants: ["duh", "d", "dee"], group: "consonant", tag: "Voiced Stop", mouthType: "spread", sample: "day", viGuide: "Đầu lưỡi chạm nướu trên bật /d/ có rung dây thanh.", enExample: "Example: day /deɪ/, red /red/" },
+        { id: "ipa_25", symbol: "/k/", ipaSpeak: "kuh", variants: ["kuh", "k", "kay", "key"], group: "consonant", tag: "Voiceless Stop", mouthType: "open", sample: "key", viGuide: "Nâng cuống lưỡi chạm ngạc mềm bật hơi /k/ mạnh, không rung cổ.", enExample: "Example: key /kiː/, book /bʊk/" },
+        { id: "ipa_26", symbol: "/ɡ/", ipaSpeak: "guh", variants: ["guh", "g", "gee", "go"], group: "consonant", tag: "Voiced Stop", mouthType: "open", sample: "go", viGuide: "Nâng cuống lưỡi bật /ɡ/ có rung dây thanh rõ rệt.", enExample: "Example: go /ɡoʊ/, bag /bæɡ/" },
+        { id: "ipa_27", symbol: "/tʃ/", ipaSpeak: "chuh", variants: ["chuh", "ch", "che", "check"], group: "consonant", tag: "Voiceless Affricate", mouthType: "round", sample: "check", viGuide: "Chặn hơi đầu lưỡi rồi bật nhanh thành âm gió /ʃ/.", enExample: "Example: check /tʃek/, watch /wɒtʃ/" },
+        { id: "ipa_28", symbol: "/dʒ/", ipaSpeak: "juh", variants: ["juh", "j", "jay", "gee"], group: "consonant", tag: "Voiced Affricate", mouthType: "round", sample: "jump", viGuide: "Tương tự /tʃ/ nhưng có rung dây thanh ở cổ họng.", enExample: "Example: jump /dʒʌmp/, age /eɪdʒ/" },
+        { id: "ipa_29", symbol: "/f/", ipaSpeak: "fuh", variants: ["fuh", "f", "ef", "eff"], group: "consonant", tag: "Voiceless Fricative", mouthType: "relax", sample: "fish", viGuide: "Răng cửa trên chạm nhẹ môi dưới thổi luồng hơi /f/, không rung cổ.", enExample: "Example: fish /fɪʃ/, leaf /liːf/" },
+        { id: "ipa_30", symbol: "/v/", ipaSpeak: "vuh", variants: ["vuh", "v", "vee", "ve"], group: "consonant", tag: "Voiced Fricative", mouthType: "relax", sample: "van", viGuide: "Răng trên chạm môi dưới, thổi hơi kèm rung dây thanh /v/.", enExample: "Example: van /væn/, love /lʌv/" },
+        { id: "ipa_31", symbol: "/θ/", ipaSpeak: "th", variants: ["th", "the", "think", "three"], group: "consonant", tag: "Voiceless TH", mouthType: "interdental", sample: "think", viGuide: "Đặt nhẹ đầu lưỡi giữa hai răng, thổi hơi đều không rung cổ.", enExample: "Example: think /θɪŋk/, bath /bæθ/" },
+        { id: "ipa_32", symbol: "/ð/", ipaSpeak: "the", variants: ["the", "th", "this", "that"], group: "consonant", tag: "Voiced TH", mouthType: "interdental", sample: "this", viGuide: "Đặt đầu lưỡi giữa hai răng như /θ/, nhưng bật rung dây thanh.", enExample: "Example: this /ðɪs/, they /ðeɪ/" },
+        { id: "ipa_33", symbol: "/s/", ipaSpeak: "ss", variants: ["ss", "s", "es", "see"], group: "consonant", tag: "Voiceless Fricative", mouthType: "spread", sample: "sun", viGuide: "Môi hơi bè, thổi luồng hơi mảnh qua khe răng tạo âm /s/.", enExample: "Example: sun /sʌn/, bus /bʌs/" },
+        { id: "ipa_34", symbol: "/z/", ipaSpeak: "zz", variants: ["zz", "z", "zee", "zed"], group: "consonant", tag: "Voiced Fricative", mouthType: "spread", sample: "zoo", viGuide: "Khẩu hình như /s/ nhưng bật rung dây thanh tạo tiếng vo ve /z/.", enExample: "Example: zoo /zuː/, buzz /bʌz/" },
+        { id: "ipa_35", symbol: "/ʃ/", ipaSpeak: "sh", variants: ["sh", "she", "shoe"], group: "consonant", tag: "Voiceless Fricative", mouthType: "round", sample: "she", viGuide: "Chu nhẹ môi về trước, cong lưỡi và thổi hơi xì đều /ʃ/.", enExample: "Example: she /ʃiː/, wash /wɒʃ/" },
+        { id: "ipa_36", symbol: "/ʒ/", ipaSpeak: "zh", variants: ["zh", "z", "measure", "vision"], group: "consonant", tag: "Voiced Fricative", mouthType: "round", sample: "measure", viGuide: "Chu nhẹ môi như /ʃ/ nhưng bật rung dây thanh ở cổ họng.", enExample: "Example: measure /ˈmeʒ.ər/, vision /ˈvɪʒ.ən/" },
+        { id: "ipa_37", symbol: "/h/", ipaSpeak: "huh", variants: ["huh", "h", "ha", "hat"], group: "consonant", tag: "Glottal Fricative", mouthType: "open", sample: "hat", viGuide: "Thở hắt hơi nhẹ nhàng từ thanh quản trước nguyên âm.", enExample: "Example: hat /hæt/, home /hoʊm/" },
+        { id: "ipa_38", symbol: "/m/", ipaSpeak: "mm", variants: ["mm", "m", "em", "am"], group: "consonant", tag: "Bilabial Nasal", mouthType: "relax", sample: "man", viGuide: "Khép kín hai môi, luồng hơi thoát qua mũi có rung dây thanh.", enExample: "Example: man /mæn/, name /neɪm/" },
+        { id: "ipa_39", symbol: "/n/", ipaSpeak: "nn", variants: ["nn", "n", "en", "an"], group: "consonant", tag: "Alveolar Nasal", mouthType: "spread", sample: "no", viGuide: "Đầu lưỡi chạm nướu trên, luồng hơi thoát qua mũi có rung cổ.", enExample: "Example: no /noʊ/, sun /sʌn/" },
+        { id: "ipa_40", symbol: "/ŋ/", ipaSpeak: "ng", variants: ["ng", "ing", "sing"], group: "consonant", tag: "Velar Nasal", mouthType: "open", sample: "sing", viGuide: "Nâng cuống lưỡi chạm ngạc mềm, luồng hơi thoát qua mũi /ŋ/.", enExample: "Example: sing /sɪŋ/, long /lɒŋ/" },
+        { id: "ipa_41", symbol: "/l/", ipaSpeak: "ll", variants: ["ll", "l", "el", "ell"], group: "consonant", tag: "Lateral Approximant", mouthType: "spread", sample: "light", viGuide: "Đầu lưỡi chạm nướu trên, hơi đi hai bên rìa lưỡi có rung cổ.", enExample: "Example: light /laɪt/, bell /bel/" },
+        { id: "ipa_42", symbol: "/r/", ipaSpeak: "rr", variants: ["rr", "r", "are", "ar"], group: "consonant", tag: "Approximant", mouthType: "round", sample: "red", viGuide: "Cong nhẹ đầu lưỡi về phía sau (không chạm nướu), môi hơi tròn.", enExample: "Example: red /red/, tree /triː/" },
+        { id: "ipa_43", symbol: "/j/", ipaSpeak: "yuh", variants: ["yuh", "y", "you", "yes"], group: "consonant", tag: "Palatal Approximant", mouthType: "spread", sample: "yes", viGuide: "Nâng giữa lưỡi lên gần vòm miệng như /iː/ rồi lướt nhanh sang nguyên âm.", enExample: "Example: yes /jes/, yellow /ˈjel.oʊ/" },
+        { id: "ipa_44", symbol: "/w/", ipaSpeak: "wuh", variants: ["wuh", "w", "we", "win"], group: "consonant", tag: "Labio-velar Glide", mouthType: "round", sample: "water", viGuide: "Chu tròn môi chặt như /uː/ rồi lướt nhanh sang nguyên âm sau.", enExample: "Example: water /ˈwɔː.tər/, win /wɪn/" }
       ];
 
-      // Bảng hướng dẫn phát âm từ A -> Z bằng tiếng Anh (kèm hình, âm thanh mẫu & tự động ghi/chấm từng chữ)
       var ALPHABET_EN_DATA = [
         { letter: "A", speak: "A", ipa: "/eɪ/", mouthType: "spread", enGuide: "Say 'A' like /eɪ/ (gliding from /e/ to /ɪ/).", sampleWord: "Apple" },
         { letter: "B", speak: "B", ipa: "/biː/", mouthType: "relax", enGuide: "Press lips together and release /b/, followed by long /iː/.", sampleWord: "Ball" },
@@ -865,7 +858,6 @@
         { letter: "Z", speak: "Z", ipa: "/ziː/", mouthType: "spread", enGuide: "Buzzing voiced /z/ with /iː/ in US ('zee'), or /zed/ in UK.", sampleWord: "Zebra" }
       ];
 
-      // Các biến thể phiên âm thường gặp khi đọc từng chữ cái A-Z bằng tiếng Anh
       var LETTER_SPOKEN_VARIANTS = {
         A: ["a", "ay", "hey", "eh"],
         B: ["b", "be", "bee"],
@@ -896,22 +888,10 @@
       };
 
       var SAMPLE_ITEMS = [
-        {
-          label: "Âm /θ/ & /ð/: This is three",
-          text: "This is three thin books."
-        },
-        {
-          label: "Âm /ʃ/ & /s/: She sells sea",
-          text: "She sees six ships near the shore."
-        },
-        {
-          label: "Âm cuối -ed/-s: Worked & wanted",
-          text: "They worked hard and wanted better results."
-        },
-        {
-          label: "Nối âm câu giao tiếp",
-          text: "Can you turn it on and check it out?"
-        }
+        { label: "Âm /θ/ & /ð/: This is three", text: "This is three thin books." },
+        { label: "Âm /ʃ/ & /s/: She sells sea", text: "She sees six ships near the shore." },
+        { label: "Âm cuối -ed/-s: Worked & wanted", text: "They worked hard and wanted better results." },
+        { label: "Nối âm câu giao tiếp", text: "Can you turn it on and check it out?" }
       ];
 
       var QUICK_WORD_GUIDES = {
@@ -938,7 +918,7 @@
         nativeEnglishVoice: null,
         currentAudio: null,
         isSpeakingQueue: false,
-        alphabetSequenceTimer: null,
+        sequenceTimer: null,
         ipaFilter: "all",
 
         mediaRecorder: null,
@@ -956,10 +936,13 @@
         recognizedTranscript: "",
         speechRecInstance: null,
 
-        // Chế độ tự động ghi âm & chấm từng chữ cái A-Z
         letterDrillActiveLetter: null,
         letterDrillTimer: null,
-        letterScores: {}
+        letterScores: {},
+
+        ipaDrillActiveId: null,
+        ipaDrillTimer: null,
+        ipaScores: {}
       };
 
       var els = {
@@ -987,6 +970,8 @@
         downloadHtmlBtn: document.getElementById("downloadHtmlBtn"),
         clearResultBtn: document.getElementById("clearResultBtn"),
         ipaFilterBar: document.getElementById("ipaFilterBar"),
+        playIpaSeqBtn: document.getElementById("playIpaSeqBtn"),
+        stopIpaSeqBtn: document.getElementById("stopIpaSeqBtn"),
         ipaGrid: document.getElementById("ipaGrid"),
         playAlphabetSeqBtn: document.getElementById("playAlphabetSeqBtn"),
         stopAlphabetSeqBtn: document.getElementById("stopAlphabetSeqBtn"),
@@ -1017,9 +1002,6 @@
         tokenBreakdownWrap: document.getElementById("tokenBreakdownWrap")
       };
 
-      /* =========================================================
-       * 0. HÌNH SƠ ĐỒ KHẨU HÌNH MINH HỌA (SVG)
-       * ========================================================= */
       function createMouthDiagramSvg(mouthType, labelText) {
         var svgNS = "http://www.w3.org/2000/svg";
         var svg = document.createElementNS(svgNS, "svg");
@@ -1091,9 +1073,6 @@
         return svg;
       }
 
-      /* =========================================================
-       * 1. PHÁT ÂM TIẾNG ANH 2 LỚP (WEB SPEECH API -> AUDIO FALLBACK)
-       * ========================================================= */
       function detectNativeEnglishVoice(preferredLang) {
         try {
           if (!("speechSynthesis" in window) || typeof window.speechSynthesis.getVoices !== "function") {
@@ -1121,21 +1100,21 @@
         var voice = detectNativeEnglishVoice(els.accentSelect.value);
         state.nativeEnglishVoice = voice;
         if (voice) {
-          els.ttsStatusBadge.textContent = "Lớp 1 khả dụng: " + voice.name + " (" + voice.lang + ") + Lớp 2 Audio dự phòng";
+          els.ttsStatusBadge.textContent = "Lớp 1 TTS: " + voice.name + " (" + voice.lang + ") + Lớp 2 Audio + Lớp 3 Offline";
         } else {
-          els.ttsStatusBadge.textContent = "WebView chưa có gói giọng TTS cục bộ -> Tự động dùng Lớp 2 (Audio online, không lỗi)";
+          els.ttsStatusBadge.textContent = "WebView dùng Lớp 2 Audio / Lớp 3 âm báo nội bộ tự động (không bật alert chặn màn hình)";
         }
       }
 
-      function stopAlphabetSequence() {
-        if (state.alphabetSequenceTimer) {
-          clearTimeout(state.alphabetSequenceTimer);
-          state.alphabetSequenceTimer = null;
+      function stopSequenceTimer() {
+        if (state.sequenceTimer) {
+          clearTimeout(state.sequenceTimer);
+          state.sequenceTimer = null;
         }
       }
 
       function stopAllSpeech() {
-        stopAlphabetSequence();
+        stopSequenceTimer();
         state.isSpeakingQueue = false;
         try {
           if ("speechSynthesis" in window) {
@@ -1150,6 +1129,37 @@
           } catch (e) {}
           state.currentAudio = null;
         }
+      }
+
+      function playLocalToneFallback(durationMs) {
+        return new Promise(function (resolve) {
+          try {
+            var AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) {
+              resolve();
+              return;
+            }
+            var ctx = new AudioCtx();
+            var osc = ctx.createOscillator();
+            var gain = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(520, ctx.currentTime);
+            gain.gain.setValueAtTime(0.08, ctx.currentTime);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start();
+            var ms = durationMs || 220;
+            setTimeout(function () {
+              try {
+                osc.stop();
+                ctx.close();
+              } catch (e) {}
+              resolve();
+            }, ms);
+          } catch (e) {
+            resolve();
+          }
+        });
       }
 
       function splitTextIntoChunks(text, maxLen) {
@@ -1196,19 +1206,27 @@
           audio.preload = "auto";
           state.currentAudio = audio;
 
+          var timer = setTimeout(function () {
+            state.currentAudio = null;
+            reject(new Error("Timeout audio"));
+          }, 4500);
+
           audio.onended = function () {
+            clearTimeout(timer);
             state.currentAudio = null;
             resolve();
           };
           audio.onerror = function () {
+            clearTimeout(timer);
             state.currentAudio = null;
-            reject(new Error("Không thể tải âm thanh trực tuyến."));
+            reject(new Error("Audio error"));
           };
 
           audio.src = url;
           var playPromise = audio.play();
           if (playPromise && typeof playPromise.catch === "function") {
             playPromise.catch(function (err) {
+              clearTimeout(timer);
               state.currentAudio = null;
               reject(err);
             });
@@ -1222,7 +1240,7 @@
             var utter = new SpeechSynthesisUtterance(chunk);
             utter.lang = lang || "en-US";
             if (voice) utter.voice = voice;
-            utter.rate = 0.96;
+            utter.rate = 0.94;
 
             var settled = false;
             utter.onend = function () {
@@ -1234,7 +1252,7 @@
             utter.onerror = function () {
               if (!settled) {
                 settled = true;
-                reject(new Error("WebView TTS không khả dụng"));
+                reject(new Error("TTS error"));
               }
             };
 
@@ -1243,9 +1261,9 @@
             setTimeout(function () {
               if (!settled && !window.speechSynthesis.speaking) {
                 settled = true;
-                reject(new Error("WebView TTS không phản hồi"));
+                reject(new Error("TTS not speaking"));
               }
-            }, 1200);
+            }, 1100);
           } catch (e) {
             reject(e);
           }
@@ -1262,6 +1280,7 @@
         var lang = preferredLang || els.accentSelect.value || "en-US";
         var chunks = splitTextIntoChunks(text, 170);
         var nativeVoice = detectNativeEnglishVoice(lang);
+        var onlineFailed = false;
 
         for (var i = 0; i < chunks.length; i++) {
           if (!state.isSpeakingQueue) break;
@@ -1279,20 +1298,119 @@
           try {
             await playOnlineAudioFallback(chunk, lang);
           } catch (audioErr) {
-            state.isSpeakingQueue = false;
+            onlineFailed = true;
+            await playLocalToneFallback(220);
             if (!silentOnError) {
-              alert("Không thể phát âm thanh lúc này. Hãy kiểm tra kết nối Internet.");
+              els.ttsStatusBadge.textContent =
+                "WebView chặn audio ngoài/mạng chậm -> Đã phát âm báo nội bộ cho "" + text + """;
             }
             break;
           }
         }
 
+        if (!onlineFailed && !silentOnError) {
+          els.ttsStatusBadge.textContent = "Đã phát âm: "" + text + "" (" + lang + ")";
+        }
+
         state.isSpeakingQueue = false;
       }
 
-      /* =========================================================
-       * 2. RENDER BẢNG 44 ÂM IPA & BẢNG A->Z TIẾNG ANH + AUTO DRILL
-       * ========================================================= */
+      function scoreTokenAttempt(label, variants, transcript, peakVol) {
+        var cleanSpeech = String(transcript || "").toLowerCase().trim();
+        var list = Array.isArray(variants) && variants.length ? variants : [String(label || "").toLowerCase()];
+
+        var matched = false;
+        if (cleanSpeech) {
+          var tokens = cleanSpeech.replace(/[^a-z\s]/g, " ").split(/\s+/).filter(Boolean);
+          matched = tokens.some(function (tok) {
+            return list.indexOf(tok) !== -1;
+          }) || list.some(function (v) {
+            return v.length > 1 && cleanSpeech.indexOf(v) !== -1;
+          });
+        }
+
+        if (matched) {
+          return {
+            status: "pass",
+            text: "✓ Đạt (100%) — Nghe được: "" + cleanSpeech + "" (Peak: " + peakVol + "%)"
+          };
+        }
+
+        if (cleanSpeech) {
+          return {
+            status: "warn",
+            text: "△ Thử lại — Nghe được: "" + cleanSpeech + "" (Mục tiêu " + label + ")"
+          };
+        }
+
+        if (peakVol >= 10) {
+          return {
+            status: "pass",
+            text: "✓ Có tín hiệu âm thanh (" + peakVol + "%). Hãy nghe lại hoặc thử lại nếu WebView chưa bật nhận diện chữ."
+          };
+        }
+
+        return {
+          status: "warn",
+          text: "△ Âm thanh hơi nhỏ (" + peakVol + "%). Hãy nói rõ " + label + " gần micro hơn."
+        };
+      }
+
+      function autoRecordAndScoreIpa(item) {
+        if (state.ipaDrillActiveId === item.id) {
+          if (state.ipaDrillTimer) {
+            clearTimeout(state.ipaDrillTimer);
+            state.ipaDrillTimer = null;
+          }
+          state.ipaDrillActiveId = null;
+          stopRecording();
+          renderIpaChart();
+          return;
+        }
+
+        if (state.ipaDrillTimer) {
+          clearTimeout(state.ipaDrillTimer);
+          state.ipaDrillTimer = null;
+        }
+
+        state.ipaDrillActiveId = item.id;
+        renderIpaChart();
+
+        beginRecording("audio").then(function () {
+          if (state.ipaDrillActiveId !== item.id) return;
+
+          state.ipaDrillTimer = setTimeout(function () {
+            state.ipaDrillTimer = null;
+            var currentRec = state.mediaRecorder;
+            var capturedPeak = state.peakVolume;
+            var capturedSpeech = state.recognizedTranscript;
+
+            var finishScoring = function () {
+              var res = scoreTokenAttempt(
+                item.symbol,
+                item.variants,
+                state.recognizedTranscript || capturedSpeech,
+                Math.max(state.peakVolume, capturedPeak)
+              );
+              state.ipaScores[item.id] = res;
+              state.ipaDrillActiveId = null;
+              renderIpaChart();
+            };
+
+            if (currentRec && currentRec.state === "recording") {
+              var prevOnStop = currentRec.onstop;
+              currentRec.onstop = function (ev) {
+                if (typeof prevOnStop === "function") prevOnStop(ev);
+                finishScoring();
+              };
+              stopRecording();
+            } else {
+              finishScoring();
+            }
+          }, 2400);
+        });
+      }
+
       function renderIpaChart() {
         els.ipaGrid.innerHTML = "";
         var filtered = IPA_44_DATA.filter(function (item) {
@@ -1301,8 +1419,9 @@
         });
 
         filtered.forEach(function (item) {
+          var isDrillThis = state.ipaDrillActiveId === item.id;
           var card = document.createElement("div");
-          card.className = "phonetic-card";
+          card.className = "phonetic-card" + (isDrillThis ? " recording-letter" : "");
 
           var top = document.createElement("div");
           top.className = "phonetic-top";
@@ -1331,11 +1450,27 @@
           var actions = document.createElement("div");
           actions.className = "row";
 
-          var audioBtn = document.createElement("button");
-          audioBtn.type = "button";
-          audioBtn.className = "btn-accent btn-small";
-          audioBtn.textContent = "Âm Thanh Mẫu";
-          audioBtn.onclick = function () {
+          var ipaAudioBtn = document.createElement("button");
+          ipaAudioBtn.type = "button";
+          ipaAudioBtn.className = "btn-accent btn-small";
+          ipaAudioBtn.textContent = "Âm Thanh Mẫu";
+          ipaAudioBtn.onclick = function () {
+            speakEnglishSafe(item.ipaSpeak, els.accentSelect.value, false);
+          };
+
+          var drillBtn = document.createElement("button");
+          drillBtn.type = "button";
+          drillBtn.className = isDrillThis ? "btn-danger btn-small" : "btn-success btn-small";
+          drillBtn.textContent = isDrillThis ? "Stop" : "Record & Score";
+          drillBtn.onclick = function () {
+            autoRecordAndScoreIpa(item);
+          };
+
+          var wordAudioBtn = document.createElement("button");
+          wordAudioBtn.type = "button";
+          wordAudioBtn.className = "btn-primary btn-small";
+          wordAudioBtn.textContent = "Từ Mẫu";
+          wordAudioBtn.onclick = function () {
             speakEnglishSafe(item.sample, els.accentSelect.value, false);
           };
 
@@ -1349,7 +1484,9 @@
             els.pronounceInput.scrollIntoView({ behavior: "smooth", block: "nearest" });
           };
 
-          actions.appendChild(audioBtn);
+          actions.appendChild(ipaAudioBtn);
+          actions.appendChild(drillBtn);
+          actions.appendChild(wordAudioBtn);
           actions.appendChild(practiceBtn);
 
           card.appendChild(top);
@@ -1357,50 +1494,38 @@
           card.appendChild(descEl);
           card.appendChild(exEl);
           card.appendChild(actions);
+
+          if (isDrillThis) {
+            var liveBox = document.createElement("div");
+            liveBox.className = "letter-score-box";
+            liveBox.textContent = "Đang ghi âm " + item.symbol + " (~2.4s)... Hãy phát âm rõ ràng!";
+            card.appendChild(liveBox);
+          } else if (state.ipaScores[item.id]) {
+            var sc = state.ipaScores[item.id];
+            var scBox = document.createElement("div");
+            scBox.className = "letter-score-box " + (sc.status || "");
+            scBox.textContent = sc.text;
+            card.appendChild(scBox);
+          }
+
           els.ipaGrid.appendChild(card);
         });
       }
 
-      function scoreSingleLetterAttempt(letter, transcript, peakVol) {
-        var upper = String(letter || "").toUpperCase();
-        var cleanSpeech = String(transcript || "").toLowerCase().trim();
-        var variants = LETTER_SPOKEN_VARIANTS[upper] || [upper.toLowerCase()];
+      function playIpaSequence(index) {
+        stopSequenceTimer();
+        var list = IPA_44_DATA.filter(function (item) {
+          if (state.ipaFilter === "all") return true;
+          return item.group === state.ipaFilter;
+        });
+        if (index >= list.length) return;
 
-        var matched = false;
-        if (cleanSpeech) {
-          var tokens = cleanSpeech.replace(/[^a-z\s]/g, " ").split(/\s+/).filter(Boolean);
-          matched = tokens.some(function (tok) {
-            return variants.indexOf(tok) !== -1 || tok === upper.toLowerCase();
-          }) || variants.some(function (v) {
-            return v.length > 1 && cleanSpeech.indexOf(v) !== -1;
-          });
-        }
-
-        if (matched) {
-          return {
-            status: "pass",
-            text: "✓ Đạt (100%) — Nghe được: \"" + cleanSpeech + "\" (Peak: " + peakVol + "%)"
-          };
-        }
-
-        if (cleanSpeech) {
-          return {
-            status: "warn",
-            text: "△ Thử lại — Nghe được: \"" + cleanSpeech + "\" (Mục tiêu chữ " + upper + ")"
-          };
-        }
-
-        if (peakVol >= 10) {
-          return {
-            status: "pass",
-            text: "✓ Có tín hiệu âm thanh (" + peakVol + "%). Hãy nghe lại hoặc thử lại nếu WebView chưa bật nhận diện chữ."
-          };
-        }
-
-        return {
-          status: "warn",
-          text: "△ Âm thanh hơi nhỏ (" + peakVol + "%). Hãy nói rõ chữ " + upper + " gần micro hơn."
-        };
+        var item = list[index];
+        speakEnglishSafe(item.ipaSpeak, els.accentSelect.value, true).then(function () {
+          state.sequenceTimer = setTimeout(function () {
+            playIpaSequence(index + 1);
+          }, 420);
+        });
       }
 
       function autoRecordAndScoreLetter(letter) {
@@ -1435,7 +1560,12 @@
             var capturedSpeech = state.recognizedTranscript;
 
             var finishScoring = function () {
-              var res = scoreSingleLetterAttempt(upper, state.recognizedTranscript || capturedSpeech, Math.max(state.peakVolume, capturedPeak));
+              var res = scoreTokenAttempt(
+                "chữ " + upper,
+                LETTER_SPOKEN_VARIANTS[upper] || [upper.toLowerCase()],
+                state.recognizedTranscript || capturedSpeech,
+                Math.max(state.peakVolume, capturedPeak)
+              );
               state.letterScores[upper] = res;
               state.letterDrillActiveLetter = null;
               renderAlphabetEnglishGrid();
@@ -1494,7 +1624,7 @@
           audioBtn.className = "btn-accent btn-small";
           audioBtn.textContent = "Sample Audio";
           audioBtn.onclick = function () {
-            speakEnglishSafe(item.speak + ". " + item.sampleWord, els.accentSelect.value, false);
+            speakEnglishSafe(item.speak, els.accentSelect.value, false);
           };
 
           var drillBtn = document.createElement("button");
@@ -1543,20 +1673,17 @@
       }
 
       function playAlphabetSequence(index) {
-        stopAlphabetSequence();
+        stopSequenceTimer();
         if (index >= ALPHABET_EN_DATA.length) return;
 
         var item = ALPHABET_EN_DATA[index];
         speakEnglishSafe(item.speak, els.accentSelect.value, true).then(function () {
-          state.alphabetSequenceTimer = setTimeout(function () {
+          state.sequenceTimer = setTimeout(function () {
             playAlphabetSequence(index + 1);
           }, 420);
         });
       }
 
-      /* =========================================================
-       * 3. HƯỚNG DẪN PHÁT ÂM CHI TIẾT TỪNG TỪ & CÂU
-       * ========================================================= */
       function buildHeuristicWordGuide(word) {
         var lower = word.toLowerCase();
         if (QUICK_WORD_GUIDES[lower]) {
@@ -1598,13 +1725,13 @@
       function renderPronunciationGuide(sentenceText) {
         var clean = String(sentenceText || "").trim();
         if (!clean) {
-          alert("Hãy nhập từ hoặc câu tiếng Anh trước khi xem hướng dẫn đọc.");
+          els.ttsStatusBadge.textContent = "Hãy nhập từ hoặc câu tiếng Anh trước khi xem hướng dẫn đọc.";
           return;
         }
 
         els.pronounceGuideBox.style.display = "block";
         els.aiDeepGuideResult.style.display = "none";
-        els.guideSummaryTitle.textContent = "Hướng dẫn phát âm: \"" + clean + "\"";
+        els.guideSummaryTitle.textContent = "Hướng dẫn phát âm: "" + clean + """;
 
         var words = clean.match(/[A-Za-z0-9']+/g) || [];
         var notes = [];
@@ -1614,7 +1741,8 @@
         } else {
           notes.push("• Luyện 1 từ/chữ: Nghe audio mẫu 2–3 lần, chú ý âm đầu, nguyên âm chính và âm cuối trước khi bấm Ghi Audio/Quay Video.");
         }
-        els.guideSentenceNote.textContent = notes.join("\n");
+        els.guideSentenceNote.textContent = notes.join("
+");
 
         els.wordGuideGrid.innerHTML = "";
         if (!words.length) {
@@ -1668,11 +1796,13 @@
         var apiKey = els.apiKeyInput.value.trim();
         var text = els.pronounceInput.value.trim();
         if (!text) {
-          alert("Hãy nhập từ hoặc câu tiếng Anh cần phân tích.");
+          els.aiDeepGuideResult.style.display = "block";
+          els.aiDeepGuideResult.textContent = "Hãy nhập từ hoặc câu tiếng Anh cần phân tích.";
           return;
         }
         if (!apiKey) {
-          alert("Bạn cần nhập Gemini API Key ở Bước 1 để dùng tính năng phân tích sâu bằng AI.");
+          els.aiDeepGuideResult.style.display = "block";
+          els.aiDeepGuideResult.textContent = "Bạn cần nhập Gemini API Key ở Bước 1 để dùng tính năng phân tích sâu bằng AI.";
           return;
         }
 
@@ -1689,13 +1819,14 @@
 
         var prompt = [
           "Hãy hướng dẫn phát âm tiếng Anh (" + els.accentSelect.value + ") chi tiết cho người học Việt Nam với nội dung sau:",
-          "\"" + text + "\"",
+          """ + text + """,
           "Trình bày rõ ràng bằng tiếng Việt:",
           "1. Phiên âm IPA chuẩn của toàn câu/từ và từng từ quan trọng.",
           "2. Trọng âm từ và trọng âm câu (từ nào cần nhấn mạnh).",
           "3. Hướng dẫn khẩu hình, vị trí lưỡi, luồng hơi và nối âm/âm cuối dễ gây sai cho người Việt.",
           "4. Một mẹo luyện tập ngắn gọn để đọc chuẩn."
-        ].join("\n");
+        ].join("
+");
 
         try {
           var res = await fetch(endpoint, {
@@ -1716,7 +1847,8 @@
             data.candidates[0] &&
             data.candidates[0].content &&
             data.candidates[0].content.parts
-              ? data.candidates[0].content.parts.map(function (p) { return p.text || ""; }).join("\n")
+              ? data.candidates[0].content.parts.map(function (p) { return p.text || ""; }).join("
+")
               : "Không có nội dung phản hồi.";
           els.aiDeepGuideResult.textContent = outText.trim();
         } catch (err) {
@@ -1726,9 +1858,6 @@
         }
       }
 
-      /* =========================================================
-       * 4. KIỂM TRA, CHẤM ĐIỂM & TẢI BẢN GHI AUDIO / VIDEO
-       * ========================================================= */
       function cleanupRecordingResources() {
         if (state.meterTimer) {
           clearInterval(state.meterTimer);
@@ -1834,13 +1963,13 @@
       function beginRecording(mode) {
         return new Promise(function (resolve) {
           if (state.mediaRecorder && state.mediaRecorder.state === "recording") {
-            alert("Đang ghi hình/ghi âm, hãy bấm Dừng Ghi trước.");
+            els.recStatusText.textContent = "Đang ghi hình/ghi âm, hãy bấm Dừng Ghi trước.";
             resolve(false);
             return;
           }
 
           if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-            alert("Thiết bị hoặc WebView này không hỗ trợ truy cập Micro/Camera trực tiếp.");
+            els.recStatusText.textContent = "Thiết bị hoặc WebView này không hỗ trợ truy cập Micro/Camera trực tiếp.";
             resolve(false);
             return;
           }
@@ -1937,12 +2066,11 @@
               els.recAudioBtn.disabled = false;
               els.recVideoBtn.disabled = false;
               els.stopRecBtn.disabled = true;
-              alert(
+              els.recStatusText.textContent =
                 "Không thể bật " +
-                  (mode === "video" ? "Camera/Micro" : "Micro") +
-                  ": " +
-                  (err && err.message ? err.message : "Hãy kiểm tra quyền truy cập trên thiết bị.")
-              );
+                (mode === "video" ? "Camera/Micro" : "Micro") +
+                ": " +
+                (err && err.message ? err.message : "Hãy cấp quyền truy cập trong cài đặt ứng dụng.");
               resolve(false);
             }
           );
@@ -1958,6 +2086,14 @@
           state.letterDrillActiveLetter = null;
           renderAlphabetEnglishGrid();
         }
+        if (state.ipaDrillTimer) {
+          clearTimeout(state.ipaDrillTimer);
+          state.ipaDrillTimer = null;
+        }
+        if (state.ipaDrillActiveId) {
+          state.ipaDrillActiveId = null;
+          renderIpaChart();
+        }
 
         if (state.mediaRecorder && state.mediaRecorder.state === "recording") {
           els.recStatusText.textContent = "Đang lưu bản ghi...";
@@ -1972,7 +2108,7 @@
 
       function downloadRecordedMedia() {
         if (!state.recordedBlob || !state.recordedUrl) {
-          alert("Chưa có bản ghi Audio hoặc Video nào để tải xuống.");
+          els.recStatusText.textContent = "Chưa có bản ghi Audio hoặc Video nào để tải xuống.";
           return;
         }
 
@@ -1992,7 +2128,7 @@
           a.click();
           document.body.removeChild(a);
         } catch (err) {
-          alert("Trình duyệt/WebView này không hỗ trợ tải file trực tiếp.");
+          els.recStatusText.textContent = "WebView này không hỗ trợ tải file trực tiếp, hãy dùng trình duyệt Chrome.";
         }
       }
 
@@ -2009,7 +2145,8 @@
       function evaluateUserPronunciation() {
         var targetText = els.pronounceInput.value.trim();
         if (!state.recordedBlob) {
-          alert("Hãy ghi Audio hoặc Quay Video giọng đọc của bạn trước.");
+          els.pronounceCheckResult.style.display = "block";
+          els.pronounceCheckResult.textContent = "Hãy ghi Audio hoặc Quay Video giọng đọc của bạn trước.";
           return;
         }
 
@@ -2028,7 +2165,7 @@
           var targetWords = normalizeWords(targetText);
           var spokenWords = normalizeWords(state.recognizedTranscript);
 
-          lines.push("• Câu/từ mẫu: \"" + targetText + "\"");
+          lines.push("• Câu/từ mẫu: "" + targetText + """);
 
           if (spokenWords.length > 0 && targetWords.length > 0) {
             var spokenSet = {};
@@ -2050,7 +2187,7 @@
             });
 
             var score = Math.round((matchedCount / rawTargetWords.length) * 100);
-            lines.push("• Hệ thống nhận diện giọng đọc của bạn: \"" + state.recognizedTranscript + "\"");
+            lines.push("• Hệ thống nhận diện giọng đọc của bạn: "" + state.recognizedTranscript + """);
             lines.push("• Độ khớp từ: " + score + "% (" + matchedCount + "/" + rawTargetWords.length + " từ)");
             if (missedList.length > 0) {
               lines.push("• Cần luyện lại các từ: " + missedList.join(", "));
@@ -2058,7 +2195,7 @@
               lines.push("• Nhận xét: Bạn đã phát âm khớp toàn bộ từ vựng trong mẫu! Hãy nghe/xem lại bản ghi để kiểm tra thêm trọng âm và ngữ điệu.");
             }
           } else {
-            lines.push("• Trình duyệt/WebView này chưa trả về phiên âm chữ tự động. Hãy phát lại bản ghi Audio/Video phía trên để tự đối chiếu từng âm với hướng dẫn.");
+            lines.push("• WebView này chưa trả về phiên âm chữ tự động. Hãy phát lại bản ghi Audio/Video phía trên để tự đối chiếu từng âm với hướng dẫn.");
           }
         } else {
           lines.push("• Chưa có câu/từ mẫu để đối chiếu. Hãy phát lại bản ghi Audio/Video để nghe lại chính mình.");
@@ -2068,7 +2205,8 @@
           lines.push("• Lưu ý âm lượng: Tín hiệu micro khá nhỏ, hãy nói to và rõ hơn.");
         }
 
-        els.pronounceCheckResult.textContent = lines.join("\n");
+        els.pronounceCheckResult.textContent = lines.join("
+");
         els.pronounceCheckResult.style.display = "block";
       }
 
@@ -2090,11 +2228,13 @@
       async function requestGeminiAudioAudit() {
         var apiKey = els.apiKeyInput.value.trim();
         if (!state.recordedBlob) {
-          alert("Hãy ghi Audio hoặc Quay Video giọng đọc của bạn trước.");
+          els.pronounceCheckResult.style.display = "block";
+          els.pronounceCheckResult.textContent = "Hãy ghi Audio hoặc Quay Video giọng đọc của bạn trước.";
           return;
         }
         if (!apiKey) {
-          alert("Bạn cần nhập Gemini API Key ở Bước 1 để Gemini chấm trực tiếp bản ghi âm.");
+          els.pronounceCheckResult.style.display = "block";
+          els.pronounceCheckResult.textContent = "Bạn cần nhập Gemini API Key ở Bước 1 để Gemini chấm trực tiếp bản ghi âm.";
           return;
         }
 
@@ -2119,12 +2259,13 @@
 
           var prompt = [
             "Bạn là giáo viên luyện phát âm tiếng Anh (" + els.accentSelect.value + ") cho người Việt.",
-            "Câu/từ mục tiêu: \"" + targetText + "\"",
+            "Câu/từ mục tiêu: "" + targetText + """,
             "Hãy nghe bản ghi giọng nói của người dùng và nhận xét ngắn gọn, rõ ràng bằng tiếng Việt:",
             "1. Người dùng đã đọc đúng những từ/ý nào?",
             "2. Những từ hoặc âm nào (nguyên âm, phụ âm cuối, âm gió, trọng âm) đọc chưa chuẩn hoặc cần sửa?",
             "3. Hướng dẫn cách sửa cụ thể cho lần đọc tiếp theo."
-          ].join("\n");
+          ].join("
+");
 
           var res = await fetch(endpoint, {
             method: "POST",
@@ -2154,7 +2295,8 @@
             data.candidates[0] &&
             data.candidates[0].content &&
             data.candidates[0].content.parts
-              ? data.candidates[0].content.parts.map(function (p) { return p.text || ""; }).join("\n")
+              ? data.candidates[0].content.parts.map(function (p) { return p.text || ""; }).join("
+")
               : "Không có nhận xét từ Gemini.";
 
           els.pronounceCheckResult.textContent = outText.trim();
@@ -2166,9 +2308,6 @@
         }
       }
 
-      /* =========================================================
-       * 5. LƯU TRỮ AN TOÀN & XỬ LÝ ẢNH NẶNG + GEMINI OCR
-       * ========================================================= */
       function safeGetStorage(key) {
         try {
           return window.localStorage ? window.localStorage.getItem(key) : "";
@@ -2203,14 +2342,18 @@
       }
 
       function formatParagraphsToHtml(rawText) {
-        var cleaned = String(rawText || "").replace(/\r\n/g, "\n").trim();
+        var cleaned = String(rawText || "").replace(/
+/g, "
+").trim();
         if (!cleaned) return "";
-        var blocks = cleaned.split(/\n{2,}/);
+        var blocks = cleaned.split(/
+{2,}/);
         return blocks
           .map(function (block) {
             var trimmed = block.trim();
             if (!trimmed) return "";
-            return "<p>" + escapeHtml(trimmed).replace(/\n/g, "<br>") + "</p>";
+            return "<p>" + escapeHtml(trimmed).replace(/
+/g, "<br>") + "</p>";
           })
           .join("");
       }
@@ -2482,9 +2625,10 @@
           "Hãy trích xuất toàn bộ nội dung chữ trên trang theo đúng thứ tự đọc từ trên xuống dưới, trái sang phải.",
           "Nếu trên trang có hình minh họa, sơ đồ, biểu đồ, bảng vẽ hoặc ảnh chụp riêng biệt (không phải chữ văn bản thuần túy), hãy ghi nhận từng hình bằng một item loại 'image' với khung tọa độ chuẩn hóa [ymin, xmin, ymax, xmax] theo thang 0 đến 1000 và chú thích ngắn gọn (caption).",
           "Trả về DUY NHẤT một object JSON hợp lệ (không thêm giải thích ngoài JSON) theo cấu trúc:",
-          "{\"blocks\": [{\"type\": \"text\", \"content\": \"...\"}, {\"type\": \"image\", \"box_2d\": [ymin, xmin, ymax, xmax], \"caption\": \"...\"}]}",
+          "{"blocks": [{"type": "text", "content": "..."}, {"type": "image", "box_2d": [ymin, xmin, ymax, xmax], "caption": "..."}]}",
           "Lưu ý: giữ nguyên dấu câu, số liệu, công thức; nối từ bị ngắt dòng hợp lý; không tự bịa thêm nội dung ngoài trang sách."
-        ].join("\n");
+        ].join("
+");
 
         var payload = {
           contents: [
@@ -2530,7 +2674,8 @@
         ) {
           candidateText = data.candidates[0].content.parts
             .map(function (p) { return p && typeof p.text === "string" ? p.text : ""; })
-            .join("\n");
+            .join("
+");
         }
 
         if (!candidateText.trim()) {
@@ -2575,8 +2720,11 @@
         }
 
         return {
-          html: htmlParts.join("\n"),
-          text: textParts.join("\n\n")
+          html: htmlParts.join("
+"),
+          text: textParts.join("
+
+")
         };
       }
 
@@ -2653,13 +2801,15 @@
 
         var apiKey = els.apiKeyInput.value.trim();
         if (!apiKey) {
-          alert("Vui lòng nhập Gemini API Key trước khi bắt đầu.");
+          els.progressWrap.style.display = "block";
+          els.statusText.textContent = "Vui lòng nhập Gemini API Key trước khi bắt đầu.";
           els.apiKeyInput.focus();
           return;
         }
 
         if (!state.pages.length) {
-          alert("Vui lòng chọn hoặc chụp ít nhất 1 ảnh trang sách.");
+          els.progressWrap.style.display = "block";
+          els.statusText.textContent = "Vui lòng chọn hoặc chụp ít nhất 1 ảnh trang sách.";
           return;
         }
 
@@ -2725,9 +2875,6 @@
         renderPageList();
       }
 
-      /* =========================================================
-       * 6. GẮN SỰ KIỆN GIAO DIỆN
-       * ========================================================= */
       els.toggleKeyBtn.addEventListener("click", function () {
         var isPass = els.apiKeyInput.type === "password";
         els.apiKeyInput.type = isPass ? "text" : "password";
@@ -2737,7 +2884,7 @@
       els.saveKeyBtn.addEventListener("click", function () {
         var val = els.apiKeyInput.value.trim();
         if (!val) {
-          alert("Ô API Key đang trống.");
+          els.keyStatus.textContent = "Ô API Key đang trống.";
           return;
         }
         safeSetStorage(STORAGE_KEY_API, val);
@@ -2785,10 +2932,12 @@
         var combinedText = state.pages
           .map(function (p) { return p.plainText || ""; })
           .filter(Boolean)
-          .join("\n\n");
+          .join("
+
+");
 
         if (!combinedText) {
-          alert("Chưa có nội dung văn bản tổng hợp để đọc.");
+          els.ttsStatusBadge.textContent = "Chưa có nội dung văn bản tổng hợp để đọc.";
           return;
         }
         speakEnglishSafe(combinedText, els.accentSelect.value, false);
@@ -2811,6 +2960,12 @@
         renderIpaChart();
       });
 
+      els.playIpaSeqBtn.addEventListener("click", function () {
+        playIpaSequence(0);
+      });
+
+      els.stopIpaSeqBtn.addEventListener("click", stopAllSpeech);
+
       els.playAlphabetSeqBtn.addEventListener("click", function () {
         playAlphabetSequence(0);
       });
@@ -2820,7 +2975,7 @@
       els.pronounceBtn.addEventListener("click", function () {
         var sample = els.pronounceInput.value.trim();
         if (!sample) {
-          alert("Hãy nhập từ hoặc câu tiếng Anh cần nghe audio mẫu.");
+          els.ttsStatusBadge.textContent = "Hãy nhập từ hoặc câu tiếng Anh cần nghe audio mẫu.";
           els.pronounceInput.focus();
           return;
         }
@@ -2855,29 +3010,32 @@
         var plainText = state.pages
           .map(function (p, idx) {
             if (!p.plainText) return "";
-            return "--- Trang " + (idx + 1) + " (" + p.name + ") ---\n" + p.plainText;
+            return "--- Trang " + (idx + 1) + " (" + p.name + ") ---
+" + p.plainText;
           })
           .filter(Boolean)
-          .join("\n\n");
+          .join("
+
+");
 
         if (!plainText) {
-          alert("Chưa có nội dung để sao chép.");
+          els.statusText.textContent = "Chưa có nội dung để sao chép.";
           return;
         }
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(plainText).then(
-            function () { alert("Đã sao chép toàn bộ nội dung văn bản."); },
-            function () { alert("Không thể tự động copy, hãy bôi đen và sao chép thủ công."); }
+            function () { els.statusText.textContent = "Đã sao chép toàn bộ nội dung văn bản."; },
+            function () { els.statusText.textContent = "Không thể tự động copy, hãy bôi đen và sao chép thủ công."; }
           );
         } else {
-          alert("WebView này không hỗ trợ clipboard tự động, hãy bôi đen và sao chép thủ công.");
+          els.statusText.textContent = "WebView này không hỗ trợ clipboard tự động, hãy bôi đen và sao chép thủ công.";
         }
       });
 
       els.downloadHtmlBtn.addEventListener("click", function () {
         var hasContent = state.pages.some(function (p) { return Boolean(p.resultHtml); });
         if (!hasContent) {
-          alert("Chưa có nội dung tổng hợp để tải xuống.");
+          els.statusText.textContent = "Chưa có nội dung tổng hợp để tải xuống.";
           return;
         }
 
@@ -2906,7 +3064,7 @@
           document.body.removeChild(a);
           setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
         } catch (err) {
-          alert("Trình duyệt/WebView này không hỗ trợ tải file trực tiếp.");
+          els.statusText.textContent = "Trình duyệt/WebView này không hỗ trợ tải file trực tiếp.";
         }
       });
 
