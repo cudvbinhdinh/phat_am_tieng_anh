@@ -1302,14 +1302,14 @@
             await playLocalToneFallback(220);
             if (!silentOnError) {
               els.ttsStatusBadge.textContent =
-                "WebView chặn audio ngoài/mạng chậm -> Đã phát âm báo nội bộ cho "" + text + """;
+                "WebView chặn audio ngoài/mạng chậm -> Đã phát âm báo nội bộ cho \"" + text + "\"";
             }
             break;
           }
         }
 
         if (!onlineFailed && !silentOnError) {
-          els.ttsStatusBadge.textContent = "Đã phát âm: "" + text + "" (" + lang + ")";
+          els.ttsStatusBadge.textContent = "Đã phát âm: \"" + text + "\" (" + lang + ")";
         }
 
         state.isSpeakingQueue = false;
@@ -1332,14 +1332,14 @@
         if (matched) {
           return {
             status: "pass",
-            text: "✓ Đạt (100%) — Nghe được: "" + cleanSpeech + "" (Peak: " + peakVol + "%)"
+            text: "✓ Đạt (100%) — Nghe được: \"" + cleanSpeech + "\" (Peak: " + peakVol + "%)"
           };
         }
 
         if (cleanSpeech) {
           return {
             status: "warn",
-            text: "△ Thử lại — Nghe được: "" + cleanSpeech + "" (Mục tiêu " + label + ")"
+            text: "△ Thử lại — Nghe được: \"" + cleanSpeech + "\" (Mục tiêu " + label + ")"
           };
         }
 
@@ -1731,7 +1731,7 @@
 
         els.pronounceGuideBox.style.display = "block";
         els.aiDeepGuideResult.style.display = "none";
-        els.guideSummaryTitle.textContent = "Hướng dẫn phát âm: "" + clean + """;
+        els.guideSummaryTitle.textContent = "Hướng dẫn phát âm: \"" + clean + "\"";
 
         var words = clean.match(/[A-Za-z0-9']+/g) || [];
         var notes = [];
@@ -1741,8 +1741,7 @@
         } else {
           notes.push("• Luyện 1 từ/chữ: Nghe audio mẫu 2–3 lần, chú ý âm đầu, nguyên âm chính và âm cuối trước khi bấm Ghi Audio/Quay Video.");
         }
-        els.guideSentenceNote.textContent = notes.join("
-");
+        els.guideSentenceNote.textContent = notes.join("\n");
 
         els.wordGuideGrid.innerHTML = "";
         if (!words.length) {
@@ -1819,14 +1818,13 @@
 
         var prompt = [
           "Hãy hướng dẫn phát âm tiếng Anh (" + els.accentSelect.value + ") chi tiết cho người học Việt Nam với nội dung sau:",
-          """ + text + """,
+          "\"" + text + "\"",
           "Trình bày rõ ràng bằng tiếng Việt:",
           "1. Phiên âm IPA chuẩn của toàn câu/từ và từng từ quan trọng.",
           "2. Trọng âm từ và trọng âm câu (từ nào cần nhấn mạnh).",
           "3. Hướng dẫn khẩu hình, vị trí lưỡi, luồng hơi và nối âm/âm cuối dễ gây sai cho người Việt.",
           "4. Một mẹo luyện tập ngắn gọn để đọc chuẩn."
-        ].join("
-");
+        ].join("\n");
 
         try {
           var res = await fetch(endpoint, {
@@ -1847,8 +1845,7 @@
             data.candidates[0] &&
             data.candidates[0].content &&
             data.candidates[0].content.parts
-              ? data.candidates[0].content.parts.map(function (p) { return p.text || ""; }).join("
-")
+              ? data.candidates[0].content.parts.map(function (p) { return p.text || ""; }).join("\n")
               : "Không có nội dung phản hồi.";
           els.aiDeepGuideResult.textContent = outText.trim();
         } catch (err) {
@@ -2165,7 +2162,7 @@
           var targetWords = normalizeWords(targetText);
           var spokenWords = normalizeWords(state.recognizedTranscript);
 
-          lines.push("• Câu/từ mẫu: "" + targetText + """);
+          lines.push("• Câu/từ mẫu: \"" + targetText + "\"");
 
           if (spokenWords.length > 0 && targetWords.length > 0) {
             var spokenSet = {};
@@ -2187,7 +2184,7 @@
             });
 
             var score = Math.round((matchedCount / rawTargetWords.length) * 100);
-            lines.push("• Hệ thống nhận diện giọng đọc của bạn: "" + state.recognizedTranscript + """);
+            lines.push("• Hệ thống nhận diện giọng đọc của bạn: \"" + state.recognizedTranscript + "\"");
             lines.push("• Độ khớp từ: " + score + "% (" + matchedCount + "/" + rawTargetWords.length + " từ)");
             if (missedList.length > 0) {
               lines.push("• Cần luyện lại các từ: " + missedList.join(", "));
@@ -2205,8 +2202,7 @@
           lines.push("• Lưu ý âm lượng: Tín hiệu micro khá nhỏ, hãy nói to và rõ hơn.");
         }
 
-        els.pronounceCheckResult.textContent = lines.join("
-");
+        els.pronounceCheckResult.textContent = lines.join("\n");
         els.pronounceCheckResult.style.display = "block";
       }
 
@@ -2259,13 +2255,12 @@
 
           var prompt = [
             "Bạn là giáo viên luyện phát âm tiếng Anh (" + els.accentSelect.value + ") cho người Việt.",
-            "Câu/từ mục tiêu: "" + targetText + """,
+            "Câu/từ mục tiêu: \"" + targetText + "\"",
             "Hãy nghe bản ghi giọng nói của người dùng và nhận xét ngắn gọn, rõ ràng bằng tiếng Việt:",
             "1. Người dùng đã đọc đúng những từ/ý nào?",
             "2. Những từ hoặc âm nào (nguyên âm, phụ âm cuối, âm gió, trọng âm) đọc chưa chuẩn hoặc cần sửa?",
             "3. Hướng dẫn cách sửa cụ thể cho lần đọc tiếp theo."
-          ].join("
-");
+          ].join("\n");
 
           var res = await fetch(endpoint, {
             method: "POST",
@@ -2295,8 +2290,7 @@
             data.candidates[0] &&
             data.candidates[0].content &&
             data.candidates[0].content.parts
-              ? data.candidates[0].content.parts.map(function (p) { return p.text || ""; }).join("
-")
+              ? data.candidates[0].content.parts.map(function (p) { return p.text || ""; }).join("\n")
               : "Không có nhận xét từ Gemini.";
 
           els.pronounceCheckResult.textContent = outText.trim();
@@ -2346,14 +2340,12 @@
 /g, "
 ").trim();
         if (!cleaned) return "";
-        var blocks = cleaned.split(/
-{2,}/);
+        var blocks = cleaned.split(/\n{2,}/);
         return blocks
           .map(function (block) {
             var trimmed = block.trim();
             if (!trimmed) return "";
-            return "<p>" + escapeHtml(trimmed).replace(/
-/g, "<br>") + "</p>";
+            return "<p>" + escapeHtml(trimmed).replace(/\n/g, "<br>") + "</p>";
           })
           .join("");
       }
@@ -2625,10 +2617,9 @@
           "Hãy trích xuất toàn bộ nội dung chữ trên trang theo đúng thứ tự đọc từ trên xuống dưới, trái sang phải.",
           "Nếu trên trang có hình minh họa, sơ đồ, biểu đồ, bảng vẽ hoặc ảnh chụp riêng biệt (không phải chữ văn bản thuần túy), hãy ghi nhận từng hình bằng một item loại 'image' với khung tọa độ chuẩn hóa [ymin, xmin, ymax, xmax] theo thang 0 đến 1000 và chú thích ngắn gọn (caption).",
           "Trả về DUY NHẤT một object JSON hợp lệ (không thêm giải thích ngoài JSON) theo cấu trúc:",
-          "{"blocks": [{"type": "text", "content": "..."}, {"type": "image", "box_2d": [ymin, xmin, ymax, xmax], "caption": "..."}]}",
+          '{"blocks": [{"type": "text", "content": "..."}, {"type": "image", "box_2d": [ymin, xmin, ymax, xmax], "caption": "..."}]}',
           "Lưu ý: giữ nguyên dấu câu, số liệu, công thức; nối từ bị ngắt dòng hợp lý; không tự bịa thêm nội dung ngoài trang sách."
-        ].join("
-");
+        ].join("\n");
 
         var payload = {
           contents: [
@@ -2674,8 +2665,7 @@
         ) {
           candidateText = data.candidates[0].content.parts
             .map(function (p) { return p && typeof p.text === "string" ? p.text : ""; })
-            .join("
-");
+            .join("\n");
         }
 
         if (!candidateText.trim()) {
@@ -2720,11 +2710,8 @@
         }
 
         return {
-          html: htmlParts.join("
-"),
-          text: textParts.join("
-
-")
+          html: htmlParts.join("\n"),
+          text: textParts.join("\n\n")
         };
       }
 
@@ -2932,9 +2919,7 @@
         var combinedText = state.pages
           .map(function (p) { return p.plainText || ""; })
           .filter(Boolean)
-          .join("
-
-");
+          .join("\n\n");
 
         if (!combinedText) {
           els.ttsStatusBadge.textContent = "Chưa có nội dung văn bản tổng hợp để đọc.";
@@ -3014,9 +2999,7 @@
 " + p.plainText;
           })
           .filter(Boolean)
-          .join("
-
-");
+          .join("\n\n");
 
         if (!plainText) {
           els.statusText.textContent = "Chưa có nội dung để sao chép.";
